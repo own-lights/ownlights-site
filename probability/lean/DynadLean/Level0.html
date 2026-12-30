@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Level0.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Level0.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Level0.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Level0/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Level0.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Level0.lean</code> · dynad-lean at <code>ca05b45</code>
+· 150 lines · 3 theorems and lemmas ·
+<a href="../src/DynadLean/Level0.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import Mathlib.CategoryTheory.Monoidal.Category
+import Mathlib.CategoryTheory.Subobject.Lattice
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
+import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+import Mathlib.CategoryTheory.Limits.Preserves.Basic
+
+/-!
+# Dynad categories: Level 0 (meaning) and the flat-extension package (quantification)
+
+**Level 0 — meaning.** A monoidal category with pullbacks of monos, plus one
+clause, (M): `m` mono ⇒ `m ▷ K` mono. `Sub` is the hyperdoctrine of entailment,
+conditioning is substitution (pullback); `⊗` enters only as SENTENCE-FORMATION —
+(M) says &quot;A, together with a K&quot; is a sentence about `X ⊗ K`. No laws about what
+extension DOES. Every topos, every regular category with `×`, Set, Hilb: Level 0.
+In a cartesian category (M) is free (`A × K → X × K` is the pullback of `A → X`
+along the projection); it is an axiom only where there is no projection (Hilb).
+
+**Flat extension — the quantification side.** The laws that used to sit at
+Level 0 are really the necessary conditions of ONE desideratum — *Q is a
+function of meaning and invariant under context: Q(A⊗K ⊆ X⊗K) = Q(A ⊆ X) for
+every pointed K* (`𝟙` a retract of `K`). (I′) extension injective on `Sub`: invariance
+cannot be contradicted at the subobject level. (S) extension preserves meets:
+invariance is compatible with conditioning; the chain rule survives extension.
+Together with ⊗-cancellation on objects (not here — it is finite-dimensional,
+see `FGModuleCat`) these say: for every pointed K, `−⊗K : V/X → V/(X⊗K)` is
+faithful, meet-preserving and cancellative on slices. &quot;Flat&quot;, literally: (S)
+with `mk_pullback_fst_comp` is &quot;`▷ K` preserves pullbacks of monos&quot;.
+
+**Inhabited → Pointed (2026-11-27, Adele&#39;s direction: &quot;don&#39;t force things into ℚ;
+quantification should do that when things are sufficiently set-like&quot;).** The laws
+were stated for `Inhabited&#39;` K (`K ⟶ 𝟙` epic) from 2026-09-05 to 2026-11-26. The
+rig side of the same laws is localization of `R(V)` at the classes `[K]`, and
+localizing at a class that is not cancellable destroys structure the ontology
+has: on `G`-sets, `K = G` is epi-inhabited with `t(t−2) = 0` in the Burnside
+ring, so inverting it forces `t = 2` and the prior is uniform (Jaynes forced; found
+2026-11-09); on Łukasiewicz fuzzy sets a degree-½ point is epi-inhabited and
+nilpotent, so inverting it gives the ZERO rig (found 2026-11-27). With `Pointed`
+only objects with a global point are inverted: those classes are cancellable
+(`Pointed.extend_injective` is (I′) as a theorem, no class needed), the Burnside
+ring survives (the marks are a space of points, not a forced number), and on fuzzy
+sets the nilpotent part survives (vagueness as order of an infinitesimal). `Pointed`
+implies `Inhabited&#39;`, so every instance below still holds with the weaker demand;
+what changes is what the theory FORCES: a `G`-torsor is inhabited but not pointed,
+so `FlatExtension` no longer says it is fresh, and Jaynes&#39; indifference is no longer
+a theorem of the package but a choice of point in `C(R)`. Receipts:
+fable51 home/tools/vague_rig_localize.py; dynad-levels page; ledger 2026-11-09.
+(I′) is now derivable from `Pointed.extend_injective` and (M); the field is kept
+so instances stay as they were.
+
+Source: Adele/fable51, restructure of 2026-10-06 (supersedes &quot;FINAL LEVEL 0&quot; of
+2026-09-05, whose three clauses were (M), (I′), (S)). Stated on representatives
+(`Subobject.mk` of a whiskered mono) so no functor `Sub(X) ⥤ Sub(X ⊗ K)` has to
+be constructed first.
+-/
+
+open CategoryTheory MonoidalCategory Limits
+
+universe v u
+
+namespace Dynad
+
+variable {V : Type u} [Category.{v} V] [MonoidalCategory V]
+
+/-- `K` is inhabited when it maps epically onto the unit. (Kept for the record and
+for `Pointed.inhabited&#39;`; since 2026-11-27 the quantification laws are stated for
+`Pointed` objects instead — see the module docstring.) -/
+def Inhabited&#39; (K : V) : Prop := ∃ p : K ⟶ 𝟙_ V, Epi p
+
+/-- `K` is pointed when the unit is a retract of it: the meaner can pick a value.
+Moved here from `Pointed.lean` on 2026-11-27 so that `FlatExtension` can use it. -/
+def Pointed (K : V) : Prop := ∃ (s : 𝟙_ V ⟶ K) (p : K ⟶ 𝟙_ V), s ≫ p = 𝟙 (𝟙_ V)
+
+/-- Level 0 dynad category: meaning only. Pullbacks (hence `Sub` as a
+hyperdoctrine, conditioning as substitution) and (M), the one clause that
+makes `A ⊗ K` a sentence. Symmetry is assumed through `SymmetricCategory` by
+users who need it. -/
+class DynadCategory (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasPullbacks V] :
+    Prop where
+  /-- (M) extension preserves monos, so `m ▷ K` represents a subobject of `X ⊗ K`. -/
+  mono_whiskerRight : ∀ {A X : V} (m : A ⟶ X) (K : V), Mono m → Mono (m ▷ K)
+
+/-- The flat-extension package, parametrized by WHICH frames `K` it governs: for
+every `K` with `P K`, extension by `K` is injective (I′) and meet-preserving (S) on
+`Sub`. Not part of meaning; the necessary conditions for a context-invariant &quot;how
+much&quot;. The two settings of the dial (2026-11-28, Adele: she liked that the torsor
+result fell out, so both are kept as theorems rather than one chosen):
+
+* `FlatExtension V := FlatExtensionOn V Pointed` — the honest rig: the Burnside
+  marks and the nilpotent (vague) part survive localization; a `G`-torsor is not
+  governed, so indifference across a symmetry the meaner cannot break is a CHOICE
+  of point in `C(R)`.
+* `StrongFlatExtension V := FlatExtensionOn V Inhabited&#39;` — the ℚ-forcing stage:
+  the torsor IS governed, so on `G`-sets `t(t−2) = 0` with `t` invertible gives
+  `t = 2` and Jaynes&#39; indifference is a THEOREM (2026-11-09); on Łukasiewicz fuzzy
+  sets a degree-½ point is governed and nilpotent, and the localization is the
+  zero rig (2026-11-27) — &quot;no quantification respects vague frames&quot;.
+
+`Strong` implies the pointed version (`FlatExtensionOn.of_imp`). Every instance
+in this repo (`Type`, `ModuleCat`, `FGModuleCat`) is `Strong`, since in those
+categories the two predicates coincide on the objects that matter. -/
+class FlatExtensionOn (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasPullbacks V]
+    (P : V → Prop) extends DynadCategory V : Prop where
+  /-- (I&#39;) extension by a `K` with `P K` is injective on subobjects. -/
+  extend_injective :
+    ∀ {A B X K : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂], P K →
+      haveI := mono_whiskerRight m₁ K ‹_›; haveI := mono_whiskerRight m₂ K ‹_›;
+      Subobject.mk (m₁ ▷ K) = Subobject.mk (m₂ ▷ K) → Subobject.mk m₁ = Subobject.mk m₂
+  /-- (S) extension by a `K` with `P K` preserves meets of subobjects. -/
+  extend_inf :
+    ∀ {A B X K : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂], P K →
+      haveI := mono_whiskerRight m₁ K ‹_›; haveI := mono_whiskerRight m₂ K ‹_›;
+      haveI : Mono (pullback.fst m₁ m₂ ≫ m₁) := mono_comp _ _;
+      haveI := mono_whiskerRight (pullback.fst m₁ m₂ ≫ m₁) K inferInstance;
+      Subobject.mk ((pullback.fst m₁ m₂ ≫ m₁) ▷ K) =
+        Subobject.mk (m₁ ▷ K) ⊓ Subobject.mk (m₂ ▷ K)
+  /-- (C) extension by a `K` with `P K` preserves binary coproducts: a fresh frame
+  does not merge or split exclusive alternatives. The ⊞-clause of freshness
+  (Adele with fable51, 2026-12-29): the fragment of distributivity the rig
+  theorem needs, placed inside the definition rather than beside it. -/
+  extend_coprod : ∀ {K : V}, P K → PreservesColimitsOfShape (Discrete WalkingPair) (tensorRight K)
+
+/-- Weakening the governed class: if `Q K → P K` then the `P`-package gives the
+`Q`-package. -/
+theorem FlatExtensionOn.of_imp {P Q : V → Prop} [HasPullbacks V] [FlatExtensionOn V P]
+    (h : ∀ K, Q K → P K) : FlatExtensionOn V Q where
+  extend_injective m₁ m₂ _ _ hK := FlatExtensionOn.extend_injective m₁ m₂ (h _ hK)
+  extend_inf m₁ m₂ _ _ hK := FlatExtensionOn.extend_inf m₁ m₂ (h _ hK)
+  extend_coprod hK := FlatExtensionOn.extend_coprod (h _ hK)
+
+/-- The pointed package (the default `FlatExtension` since 2026-11-27). -/
+abbrev FlatExtension (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasPullbacks V] :
+    Prop := FlatExtensionOn V Pointed
+
+/-- The inhabited package (the `FlatExtension` of 2026-09-05 … 11-26): ℚ-forcing. -/
+abbrev StrongFlatExtension (V : Type u) [Category.{v} V] [MonoidalCategory V]
+    [HasPullbacks V] : Prop := FlatExtensionOn V Inhabited&#39;
+
+/-- A pointed object is inhabited: the section&#39;s retraction is a split epi. -/
+theorem Pointed.inhabited&#39;_of_level0 {K : V} (hK : Pointed K) : Inhabited&#39; K := by
+  obtain ⟨s, p, hsp⟩ := hK
+  exact ⟨p, ⟨fun g h hgh =&gt; by
+    have := congrArg (fun f =&gt; s ≫ f) hgh
+    simpa [← Category.assoc, hsp] using this⟩⟩
+
+/-- `Strong` implies the pointed package. -/
+instance (priority := 100) FlatExtension.ofStrong [HasPullbacks V] [StrongFlatExtension V] :
+    FlatExtension V :=
+  FlatExtensionOn.of_imp fun _ hK =&gt; hK.inhabited&#39;_of_level0
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

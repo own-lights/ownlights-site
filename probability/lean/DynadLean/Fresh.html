@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Fresh.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Fresh.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Fresh.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Fresh/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Fresh.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Fresh.lean</code> · dynad-lean at <code>ca05b45</code> ·
+145 lines · 8 theorems and lemmas ·
+<a href="../src/DynadLean/Fresh.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Level0
+import DynadLean.Pointed
+import DynadLean.Flat
+
+/-!
+# Fresh objects: extension as a lattice embedding
+
+**The definition (Adele with fable51, 2026-11-24).** `K` is *fresh* when, for every
+`X`, extension `A ↦ A ⊗ K` is a lattice embedding `Sub(X) → Sub(X ⊗ K)`: it is
+well-defined on subobjects (M), injective (I′), and meet-preserving (S). One word
+for the three clauses that `FlatExtensionOn V P` asks of every `K` with `P K`.
+
+Why a per-object notion. The conjecture &quot;(M) for all `K` ⇒ (S)&quot; is FALSE, twice:
+unrestricted, in injection-preserving Set-endofunctors under reverse composition
+with `K = T` (`T(X) = X ⊔ {∗}`, `T(∅) = ∅`), where (S) fails at the empty meet
+and `T` is not inhabited; and for POINTED `K`, in mono-preserving endofunctors
+of `Ab` with `K = Id ⊕ (−)/tors`, which forgets torsion
+(`K(A) ∩ K(B) = (A∩B) ⊕ ℤ ⊋ (A∩B) ⊕ 2ℤ = K(A∩B)` on `ℤ ⊕ ℤ/2`). So (S) is
+independent of Level 0 + pointed, and freshness is a property some objects have
+and some lack. Quantifiable = fresh pointed; `FlatExtension` = every pointed
+object is fresh (`Fresh.of_flatExtension`, `FlatExtension.of_fresh`). A
+`G`-torsor `T` is fresh and INHABITED (`T → 𝟙` is surjective, so an epi) but not
+POINTED (no global element `𝟙 → T`; `Pointed.lean`&#39;s header names `G`-sets as
+where the two part). BOTH READINGS ARE KEPT (2026-11-28): under
+`StrongFlatExtension` (= the `FlatExtension` of 2026-09-05 … 11-26, every
+inhabited `K` governed) the torsor is covered, extending by it gauge-fixes every
+Burnside mark but counting, and Jaynes&#39; indifference is a THEOREM
+(`Fresh.of_strongFlatExtension` for the freshness; the collapse itself is
+`GQuant.forget_action` in `GSetQuant.lean`, 2026-11-30: a quantification obeying
+the inhabited-tensor law takes the same value on `m` and on its underlying
+injection, because `G ◁ m ≅ G ◁ mᵗʳⁱᵛ` via `Action.leftRegularTensorIso`); under
+`FlatExtension` (= pointed, the default since 2026-11-27) the torsor is not
+governed (`torsor_not_pointed`, `Torsor.lean`), the argument does not run, the
+Burnside ring survives, and indifference is a point of `C(R)` one may pick. The
+freshness of the torsor itself (a fact about `G`-sets) is the same under both. (Erratum 2026-11-26: an earlier version of
+this paragraph said &quot;not inhabited&quot;; fable51&#39;s errata sheet has the entry.)
+Pointedness buys (I′) for free (`Fresh.of_pointed`), and the unit is fresh
+(`Fresh.unit`).
+
+Receipt for the `Ab` example: fable51 `home/tools/ab_fresh_receipt.py`.
+-/
+
+open CategoryTheory MonoidalCategory Limits
+
+universe v u
+
+namespace Dynad
+
+variable {V : Type u} [Category.{v} V] [MonoidalCategory V] [HasPullbacks V]
+
+/-- `K` is fresh: extension by `K` is a lattice embedding on subobjects, for every
+base `X`. (M) monos go to monos, (I′) injective, (S) meets preserved. -/
+structure Fresh (K : V) : Prop where
+  /-- (M)_K: `m` mono ⇒ `m ▷ K` mono. -/
+  mono_whiskerRight : ∀ {A X : V} (m : A ⟶ X), Mono m → Mono (m ▷ K)
+  /-- (I′)_K: extension by `K` is injective on subobjects. -/
+  extend_injective :
+    ∀ {A B X : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂],
+      haveI := mono_whiskerRight m₁ ‹_›; haveI := mono_whiskerRight m₂ ‹_›;
+      Subobject.mk (m₁ ▷ K) = Subobject.mk (m₂ ▷ K) → Subobject.mk m₁ = Subobject.mk m₂
+  /-- (S)_K: extension by `K` preserves meets of subobjects. -/
+  extend_inf :
+    ∀ {A B X : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂],
+      haveI := mono_whiskerRight m₁ ‹_›; haveI := mono_whiskerRight m₂ ‹_›;
+      haveI : Mono (pullback.fst m₁ m₂ ≫ m₁) := mono_comp _ _;
+      haveI := mono_whiskerRight (pullback.fst m₁ m₂ ≫ m₁) inferInstance;
+      Subobject.mk ((pullback.fst m₁ m₂ ≫ m₁) ▷ K) =
+        Subobject.mk (m₁ ▷ K) ⊓ Subobject.mk (m₂ ▷ K)
+  /-- (C)_K: extension by `K` preserves binary coproducts — `K` does not merge or
+  split exclusive alternatives (the ⊞-clause, 2026-12-29). -/
+  extend_coprod : PreservesColimitsOfShape (Discrete WalkingPair) (tensorRight K)
+
+/-- In a `FlatExtensionOn V P` category every `K` with `P K` is fresh. -/
+theorem Fresh.of_flatExtensionOn {P : V → Prop} [FlatExtensionOn V P] {K : V} (hK : P K) :
+    Fresh K where
+  mono_whiskerRight m hm := DynadCategory.mono_whiskerRight m K hm
+  extend_injective m₁ m₂ _ _ := FlatExtensionOn.extend_injective m₁ m₂ hK
+  extend_inf m₁ m₂ _ _ := FlatExtensionOn.extend_inf m₁ m₂ hK
+  extend_coprod := FlatExtensionOn.extend_coprod hK
+
+/-- Conversely: Level 0 plus &quot;every `P`-object is fresh&quot; is `FlatExtensionOn V P`. -/
+theorem FlatExtensionOn.of_fresh [DynadCategory V] {P : V → Prop}
+    (h : ∀ K : V, P K → Fresh K) : FlatExtensionOn V P where
+  extend_injective m₁ m₂ _ _ hK := (h _ hK).extend_injective m₁ m₂
+  extend_inf m₁ m₂ _ _ hK := (h _ hK).extend_inf m₁ m₂
+  extend_coprod hK := (h _ hK).extend_coprod
+
+/-- In a `FlatExtension` category every pointed object is fresh. (Until 2026-11-27:
+every inhabited object; that reading is `Fresh.of_strongFlatExtension`.) -/
+theorem Fresh.of_flatExtension [FlatExtension V] {K : V} (hK : Pointed K) : Fresh K :=
+  Fresh.of_flatExtensionOn hK
+
+/-- In a `StrongFlatExtension` category every inhabited object — a `G`-torsor
+included — is fresh: the reading under which Jaynes falls out. -/
+theorem Fresh.of_strongFlatExtension [StrongFlatExtension V] {K : V} (hK : Inhabited&#39; K) :
+    Fresh K :=
+  Fresh.of_flatExtensionOn hK
+
+/-- Conversely: Level 0 plus &quot;every pointed object is fresh&quot; is `FlatExtension`. -/
+theorem FlatExtension.of_fresh [DynadCategory V] (h : ∀ K : V, Pointed K → Fresh K) :
+    FlatExtension V :=
+  FlatExtensionOn.of_fresh h
+
+/-- A pointed `K` with (M)_K, (S)_K and (C)_K is fresh: (I′) is `Pointed.extend_injective`. -/
+theorem Fresh.of_pointed {K : V} (hK : Pointed K)
+    (hM : ∀ {A X : V} (m : A ⟶ X), Mono m → Mono (m ▷ K))
+    (hC : PreservesColimitsOfShape (Discrete WalkingPair) (tensorRight K))
+    (hS : ∀ {A B X : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂],
+      haveI := hM m₁ ‹_›; haveI := hM m₂ ‹_›;
+      haveI : Mono (pullback.fst m₁ m₂ ≫ m₁) := mono_comp _ _;
+      haveI := hM (pullback.fst m₁ m₂ ≫ m₁) inferInstance;
+      Subobject.mk ((pullback.fst m₁ m₂ ≫ m₁) ▷ K) =
+        Subobject.mk (m₁ ▷ K) ⊓ Subobject.mk (m₂ ▷ K)) : Fresh K where
+  mono_whiskerRight := hM
+  extend_injective m₁ m₂ _ _ := by
+    haveI := hM m₁ ‹_›; haveI := hM m₂ ‹_›
+    exact Pointed.extend_injective m₁ m₂ hK
+  extend_inf m₁ m₂ _ _ := hS m₁ m₂
+  extend_coprod := hC
+
+/-- `m ▷ 𝟙` is `m` conjugated by the right unitor, hence mono with `m`. -/
+theorem mono_whiskerRight_unit {A X : V} (m : A ⟶ X) [Mono m] : Mono (m ▷ 𝟙_ V) := by
+  have : m ▷ 𝟙_ V = (ρ_ A).hom ≫ m ≫ (ρ_ X).inv := by
+    rw [← rightUnitor_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [this]; infer_instance
+
+/-- `− ▷ 𝟙` preserves every limit, being naturally isomorphic to the identity. -/
+instance preservesLimit_tensorRight_unit {J : Type*} [Category J] (F : J ⥤ V) :
+    PreservesLimit F (tensorRight (𝟙_ V)) :=
+  preservesLimit_of_natIso F (rightUnitorNatIso V).symm
+
+/-- The unit is fresh. (I′) from `Pointed.unit`; (S) because `− ▷ 𝟙` preserves pullbacks. -/
+theorem Fresh.unit : Fresh (𝟙_ V) where
+  mono_whiskerRight m hm := by haveI := hm; exact mono_whiskerRight_unit m
+  extend_injective m₁ m₂ _ _ := by
+    haveI := mono_whiskerRight_unit m₁; haveI := mono_whiskerRight_unit m₂
+    exact Pointed.extend_injective m₁ m₂ Pointed.unit
+  extend_inf m₁ m₂ _ _ := by
+    haveI := mono_whiskerRight_unit m₁; haveI := mono_whiskerRight_unit m₂
+    haveI : Mono ((tensorRight (𝟙_ V)).map m₁) := mono_whiskerRight_unit m₁
+    haveI : Mono ((tensorRight (𝟙_ V)).map m₂) := mono_whiskerRight_unit m₂
+    exact mk_map_inf (tensorRight (𝟙_ V)) m₁ m₂
+  extend_coprod := preservesColimitsOfShape_of_natIso (rightUnitorNatIso V).symm
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

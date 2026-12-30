@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Pointed.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Pointed.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Pointed.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Pointed/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Pointed.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Pointed.lean</code> · dynad-lean at <code>ca05b45</code>
+· 92 lines · 6 theorems and lemmas ·
+<a href="../src/DynadLean/Pointed.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Level0
+import Mathlib.Tactic
+
+/-!
+# Inhabited as &quot;the unit is a retract&quot; (freshness, made cheap)
+
+The localization of `R(V)` at the inhabited objects needs them to form a
+multiplicative set. With `Inhabited&#39;` (epi onto the unit) that costs an axiom
+(tensor of epis is epi). With `Pointed` (`𝟙` is a retract of `K`) it is a
+theorem in any monoidal category: retracts are preserved by every functor.
+`Pointed` implies `Inhabited&#39;` (split epi ⇒ epi). The two part at `G`-sets:
+nonempty vs. has a fixed point. fable51 with Adele, 2026-11-22.
+-/
+
+open CategoryTheory MonoidalCategory
+
+namespace Dynad
+
+variable {V : Type*} [Category V] [MonoidalCategory V]
+
+-- `Pointed` itself now lives in `Level0.lean` (2026-11-27), where `FlatExtension` uses it.
+
+theorem Pointed.unit : Pointed (𝟙_ V) := ⟨𝟙 _, 𝟙 _, by simp⟩
+
+/-- Pointed objects are closed under `⊗` — no axiom, only the monoidal structure. -/
+theorem Pointed.tensor {K K&#39; : V} (h : Pointed K) (h&#39; : Pointed K&#39;) : Pointed (K ⊗ K&#39;) := by
+  obtain ⟨s, p, hs⟩ := h
+  obtain ⟨s&#39;, p&#39;, hs&#39;⟩ := h&#39;
+  refine ⟨(λ_ (𝟙_ V)).inv ≫ (s ⊗ₘ s&#39;), (p ⊗ₘ p&#39;) ≫ (λ_ (𝟙_ V)).hom, ?_⟩
+  rw [Category.assoc, ← Category.assoc (s ⊗ₘ s&#39;), tensorHom_comp_tensorHom, hs, hs&#39;,
+    id_tensorHom_id, Category.id_comp, Iso.inv_hom_id]
+
+/-- Pointed implies inhabited in the earlier sense: a split epi is an epi. -/
+theorem Pointed.inhabited&#39; {K : V} (h : Pointed K) : Inhabited&#39; K := by
+  obtain ⟨s, p, hs⟩ := h
+  refine ⟨p, ⟨fun g g&#39; hg =&gt; ?_⟩⟩
+  have := congrArg (s ≫ ·) hg
+  simpa [← Category.assoc, hs] using this
+
+end Dynad
+
+namespace Dynad
+
+open Limits
+
+variable {V : Type*} [Category V] [MonoidalCategory V]
+
+/-- (I′) is a theorem for pointed `K`: extension by `K` is injective on subobjects.
+No pullbacks, no exactness — maps between monos over `X` are unique, and the
+retraction `s ≫ p = 𝟙` supplies a map each way. -/
+theorem Pointed.extend_injective {A B X K : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂]
+    [Mono (m₁ ▷ K)] [Mono (m₂ ▷ K)] (hK : Pointed K)
+    (h : Subobject.mk (m₁ ▷ K) = Subobject.mk (m₂ ▷ K)) : Subobject.mk m₁ = Subobject.mk m₂ := by
+  obtain ⟨s, p, hs⟩ := hK
+  -- one direction, packaged, then used twice
+  have key : ∀ {A B : V} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂]
+      [Mono (m₁ ▷ K)] [Mono (m₂ ▷ K)],
+      Subobject.mk (m₁ ▷ K) ≤ Subobject.mk (m₂ ▷ K) → Subobject.mk m₁ ≤ Subobject.mk m₂ := by
+    intro A B m₁ m₂ _ _ _ _ hle
+    refine Subobject.mk_le_mk_of_comm
+      ((ρ_ A).inv ≫ A ◁ s ≫ Subobject.ofMkLEMk _ _ hle ≫ B ◁ p ≫ (ρ_ B).hom) ?_
+    simp only [Category.assoc]
+    slice_lhs 5 6 =&gt; rw [← rightUnitor_naturality]
+    slice_lhs 4 5 =&gt; rw [whisker_exchange]
+    slice_lhs 3 4 =&gt; rw [Subobject.ofMkLEMk_comp]
+    slice_lhs 2 3 =&gt; rw [whisker_exchange]
+    slice_lhs 3 4 =&gt; rw [← whiskerLeft_comp, hs, whiskerLeft_id]
+    simp only [Category.id_comp, Category.comp_id]
+    rw [rightUnitor_naturality, Iso.inv_hom_id_assoc]
+  exact le_antisymm (key m₁ m₂ h.le) (key m₂ m₁ h.ge)
+
+end Dynad
+
+namespace Dynad
+
+variable {V : Type*} [Category V] [MonoidalCategory V]
+
+/-- Pulling back along the point recovers an extended subobject exactly: if
+`t : T ⟶ X ⊗ 𝟙` lands in `A ⊗ K` after `X ◁ s`, then `t` lands in `A ⊗ 𝟙`.
+(The converse is `A ◁ s`.) Hence `(X ◁ s)^* (m ▷ K) = m ▷ 𝟙 ≅ m`: a second proof
+of (I′), and the statement that (S) can only fail away from global points. -/
+theorem Pointed.factors_of_factors_point {A X K T : V} (m : A ⟶ X)
+    (s : 𝟙_ V ⟶ K) (p : K ⟶ 𝟙_ V) (hs : s ≫ p = 𝟙 (𝟙_ V)) (t : T ⟶ X ⊗ 𝟙_ V)
+    (h : ∃ u : T ⟶ A ⊗ K, u ≫ m ▷ K = t ≫ X ◁ s) :
+    ∃ v : T ⟶ A ⊗ 𝟙_ V, v ≫ m ▷ 𝟙_ V = t := by
+  obtain ⟨u, hu⟩ := h
+  refine ⟨u ≫ A ◁ p, ?_⟩
+  have ht : t ≫ X ◁ s ≫ X ◁ p = t := by
+    rw [← whiskerLeft_comp, hs, whiskerLeft_id, Category.comp_id]
+  rw [Category.assoc, whisker_exchange, ← Category.assoc, hu, Category.assoc, ht]
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

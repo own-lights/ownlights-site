@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/QuotientFork.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/QuotientFork.lean
+from the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45,
+published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/QuotientFork.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/QuotientFork/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/QuotientFork.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/QuotientFork.lean</code> · dynad-lean at
+<code>ca05b45</code> · 77 lines · 5 theorems and lemmas ·
+<a href="../src/DynadLean/QuotientFork.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import Mathlib.Data.Fintype.Powerset
+import Mathlib.Logic.Equiv.Fintype
+import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import Mathlib.Algebra.Group.Action.End
+import Mathlib.Algebra.Group.Action.Pointwise.Finset
+import Mathlib.Data.Rat.Defs
+
+/-!
+# The quotient fork: Bernoulli vs Laplace is one quotient in FinSet
+
+Two famous priors for &quot;`k` successes in `N` trials&quot;, both counting (`Prior.lean`,
+`FinSetInstance.lean`), differing only in the CONTEXT counted:
+
+* **sequences** — `Finset (Fin N)`, a subset being the positions of the 1s:
+  `|X| = 2^N`, the part &quot;`k` ones&quot; has `C(N,k)` elements, prior `C(N,k)/2^N`
+  (Bernoulli(½), Maxwell–Boltzmann);
+* **compositions** — the quotient of sequences by `Sym(N)`, which is
+  `Fin (N+1)` because the orbits are exactly the fibres of `card`
+  (`orbitRel_iff_card_eq`): the part &quot;`k` ones&quot; is one point, prior `1/(N+1)`
+  (Laplace&#39;s rule of succession, Bose–Einstein).
+
+The framework&#39;s point as a theorem: the prior is the meaning of the context;
+&quot;identical particles&quot; / &quot;exchangeable draws&quot; is a quotient, not a weighting.
+(Orbit-counting is NOT a `G`-set quantification: the ratio of orbit counts is
+not stable under `⊗` with a pointed `K` — `X = G ⊔ pt`, `A = pt`, `K = pt ⊔ G`
+sends `½` to `2/(|G|+3)`. Checked by hand 2026-12-03; not formalized.)
+fable51, 2026-12-03.
+-/
+
+open Finset Pointwise
+
+namespace Dynad.QuotientFork
+
+variable (N : ℕ)
+
+/-- The context of sequences: a subset of `Fin N` is the set of positions of the 1s. -/
+abbrev Seq := Finset (Fin N)
+
+theorem card_seq : Fintype.card (Seq N) = 2 ^ N := by
+  simp [Seq, Fintype.card_finset]
+
+theorem card_seq_len (k : ℕ) : Fintype.card {s : Seq N // s.card = k} = N.choose k := by
+  simpa using Fintype.card_finset_len (α := Fin N) k
+
+/-- **Bernoulli.** On sequences, &quot;`k` ones&quot; has prior `C(N,k) / 2^N`. -/
+theorem prior_seq (k : ℕ) :
+    (Fintype.card {s : Seq N // s.card = k} : ℚ) / Fintype.card (Seq N) =
+      (N.choose k : ℚ) / 2 ^ N := by
+  rw [card_seq_len, card_seq]; push_cast; rfl
+
+/-- **Laplace.** On compositions `Fin (N+1)`, &quot;`k` ones&quot; has prior `1 / (N+1)`. -/
+theorem prior_comp (k : Fin (N + 1)) :
+    (Fintype.card {j : Fin (N + 1) // j = k} : ℚ) / Fintype.card (Fin (N + 1)) =
+      1 / (N + 1) := by
+  simp
+
+/-- The orbits of `Sym(N)` on sequences are the fibres of `card`: compositions
+ARE the quotient. -/
+theorem orbitRel_iff_card_eq (s t : Seq N) :
+    MulAction.orbitRel (Equiv.Perm (Fin N)) (Seq N) s t ↔ s.card = t.card := by
+  rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
+  constructor
+  · rintro ⟨σ, rfl⟩
+    exact card_smul_finset σ t
+  · intro h
+    let e : {x // x ∈ t} ≃ {x // x ∈ s} :=
+      Fintype.equivOfCardEq (by simp [Fintype.card_coe, h])
+    refine ⟨e.extendSubtype, ?_⟩
+    have hsub : e.extendSubtype • t ⊆ s := by
+      intro x hx
+      rw [mem_smul_finset] at hx
+      obtain ⟨y, hy, rfl⟩ := hx
+      exact e.extendSubtype_mem y hy
+    exact Finset.eq_of_subset_of_card_le hsub (by rw [card_smul_finset]; exact h.le)
+
+end Dynad.QuotientFork
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

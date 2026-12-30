@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dynad-lean, at ca05b45 — Own Lights Sanctuary</title>
+
+<meta property="og:title" content="dynad-lean, at ca05b45">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>dynad-lean, at ca05b45</h1>
+  <p class="subtitle">The machine-checked part of Probability from
+meaning: every source file, readable and downloadable.</p>
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p>The machine-checked part of <a href="../"><em>Probability from
+meaning</em></a>: the Lean 4 / Mathlib library <code>dynad-lean</code>
+at the commit the document cites, <code>ca05b45</code> (2026-12-30),
+restricted to the modules the document names and everything they import
+— 32 files, 3923 lines, 193 theorems and lemmas, no <code>sorry</code>.
+Every file is readable below; the same files are here raw (<a
+href="src/"><code>src/</code></a>) and as one archive (<a
+href="dynad-lean-ca05b45.tar.gz"><code>dynad-lean-ca05b45.tar.gz</code></a>)
+that builds on its own.</p>
+<p>To build it: unpack the archive, install <a
+href="https://github.com/leanprover/elan">elan</a> (the toolchain is
+pinned in <code>lean-toolchain</code>), then
+<code>lake exe cache get</code> followed by <code>lake build</code>. The
+root target <code>DynadLean.lean</code> imports every published file, so
+a clean root build checks all of them. <code>scripts/check.sh</code> is
+the house’s own check.</p>
+<p>The whole library at that commit is larger (83 files); the rest is
+work on other questions that the sanctuary has not yet published, and it
+is not here.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines</th>
+<th>Thm</th>
+<th>First line of the module note</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="DynadLean.html"><code>DynadLean.lean</code></a></td>
+<td>31</td>
+<td>0</td>
+<td></td>
+<td><a href="src/DynadLean.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/ActionInstance.html"><code>DynadLean/ActionInstance.lean</code></a></td>
+<td>154</td>
+<td>7</td>
+<td><code>Action (Type u) G</code> — <code>G</code>-sets — is a
+<code>StrongFlatExtension</code> category: every</td>
+<td><a href="src/DynadLean/ActionInstance.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/BookProof.html"><code>DynadLean/BookProof.lean</code></a></td>
+<td>98</td>
+<td>7</td>
+<td># The Book proof: a quantification is a ratio of a size, and the
+size is counting</td>
+<td><a href="src/DynadLean/BookProof.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Comparative.html"><code>DynadLean/Comparative.lean</code></a></td>
+<td>62</td>
+<td>2</td>
+<td># Comparative probability without additivity</td>
+<td><a href="src/DynadLean/Comparative.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Conditionals.html"><code>DynadLean/Conditionals.lean</code></a></td>
+<td>36</td>
+<td>3</td>
+<td># Conditionals, the chain rule, and Bayes’ diamond (§2)</td>
+<td><a href="src/DynadLean/Conditionals.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/FGModuleInstance.html"><code>DynadLean/FGModuleInstance.lean</code></a></td>
+<td>72</td>
+<td>4</td>
+<td># ⊗-cancellation in <code>FGModuleCat 𝕜</code> — the
+finite-dimensional fact</td>
+<td><a href="src/DynadLean/FGModuleInstance.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/FGModuleMeet.html"><code>DynadLean/FGModuleMeet.lean</code></a></td>
+<td>58</td>
+<td>2</td>
+<td># The meet transport for <code>FGModuleCat</code>: the helper (S)
+needs</td>
+<td><a href="src/DynadLean/FGModuleMeet.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Factored.html"><code>DynadLean/Factored.lean</code></a></td>
+<td>161</td>
+<td>9</td>
+<td># Factored finite objects: history as tensor support, orthogonality
+⇒ independence</td>
+<td><a href="src/DynadLean/Factored.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/FinSetInstance.html"><code>DynadLean/FinSetInstance.lean</code></a></td>
+<td>75</td>
+<td>5</td>
+<td># Laplace’s prior is what FinSet outputs</td>
+<td><a href="src/DynadLean/FinSetInstance.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Flat.html"><code>DynadLean/Flat.lean</code></a></td>
+<td>45</td>
+<td>2</td>
+<td># (S) from pullback preservation</td>
+<td><a href="src/DynadLean/Flat.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Fresh.html"><code>DynadLean/Fresh.lean</code></a></td>
+<td>145</td>
+<td>8</td>
+<td># Fresh objects: extension as a lattice embedding</td>
+<td><a href="src/DynadLean/Fresh.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/GSetQuant.html"><code>DynadLean/GSetQuant.lean</code></a></td>
+<td>91</td>
+<td>4</td>
+<td># Jaynes from the torsor: a <code>G</code>-set quantification
+forgets the action</td>
+<td><a href="src/DynadLean/GSetQuant.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Gauge.html"><code>DynadLean/Gauge.lean</code></a></td>
+<td>111</td>
+<td>8</td>
+<td># The three-place conditional as gauge freedom (§3.7(i))</td>
+<td><a href="src/DynadLean/Gauge.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Gluing.html"><code>DynadLean/Gluing.lean</code></a></td>
+<td>153</td>
+<td>6</td>
+<td># Gluing: a quantification at weak <code>P</code> is a compatible
+family over the slices</td>
+<td><a href="src/DynadLean/Gluing.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/GluingTwo.html"><code>DynadLean/GluingTwo.lean</code></a></td>
+<td>147</td>
+<td>5</td>
+<td># Naming is gluing at weak <code>P</code>: two slice families glue
+along a bridged overlap</td>
+<td><a href="src/DynadLean/GluingTwo.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Level0.html"><code>DynadLean/Level0.lean</code></a></td>
+<td>150</td>
+<td>3</td>
+<td># Dynad categories: Level 0 (meaning) and the flat-extension package
+(quantification)</td>
+<td><a href="src/DynadLean/Level0.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Marks.html"><code>DynadLean/Marks.lean</code></a></td>
+<td>133</td>
+<td>9</td>
+<td># The mark family: one prior per subgroup on G-FinSet, and the
+torsor kills all but one</td>
+<td><a href="src/DynadLean/Marks.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Meaner.html"><code>DynadLean/Meaner.lean</code></a></td>
+<td>78</td>
+<td>2</td>
+<td># SWYM as a definition, and its first theorem: a construction sees
+only cardinalities</td>
+<td><a href="src/DynadLean/Meaner.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/MeanerOps.html"><code>DynadLean/MeanerOps.lean</code></a></td>
+<td>145</td>
+<td>8</td>
+<td># SWYM, steps 3–4: the operations descend to π₀, and the fresh rule
+is localisation</td>
+<td><a href="src/DynadLean/MeanerOps.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/MeanerSum.html"><code>DynadLean/MeanerSum.lean</code></a></td>
+<td>131</td>
+<td>5</td>
+<td># SWYM, step 5: the sum rule on constructions, and the fraction
+exactly</td>
+<td><a href="src/DynadLean/MeanerSum.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/ModuleInstance.html"><code>DynadLean/ModuleInstance.lean</code></a></td>
+<td>191</td>
+<td>10</td>
+<td><code>ModuleCat 𝕜</code> over a field is a Level 0 dynad category:
+the three flatness</td>
+<td><a href="src/DynadLean/ModuleInstance.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/OrthoBridge.html"><code>DynadLean/OrthoBridge.lean</code></a></td>
+<td>259</td>
+<td>8</td>
+<td># <code>FGModuleCat 𝕜</code>: Path A bridge to the inner-product
+facts (1) will need</td>
+<td><a href="src/DynadLean/OrthoBridge.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Pointed.html"><code>DynadLean/Pointed.lean</code></a></td>
+<td>92</td>
+<td>6</td>
+<td># Inhabited as “the unit is a retract” (freshness, made cheap)</td>
+<td><a href="src/DynadLean/Pointed.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Prior.html"><code>DynadLean/Prior.lean</code></a></td>
+<td>131</td>
+<td>5</td>
+<td># The prior a dynad category outputs (existence half)</td>
+<td><a href="src/DynadLean/Prior.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/QuotientFork.html"><code>DynadLean/QuotientFork.lean</code></a></td>
+<td>77</td>
+<td>5</td>
+<td># The quotient fork: Bernoulli vs Laplace is one quotient in
+FinSet</td>
+<td><a href="src/DynadLean/QuotientFork.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/RigQuant.html"><code>DynadLean/RigQuant.lean</code></a></td>
+<td>479</td>
+<td>19</td>
+<td># The abstract rig theorem (§2.4 of the document)</td>
+<td><a href="src/DynadLean/RigQuant.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/SumRule.html"><code>DynadLean/SumRule.lean</code></a></td>
+<td>89</td>
+<td>4</td>
+<td># The sum rule sets the fraction (the uniqueness half of §4)</td>
+<td><a href="src/DynadLean/SumRule.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/Torsor.html"><code>DynadLean/Torsor.lean</code></a></td>
+<td>87</td>
+<td>7</td>
+<td>The <code>G</code>-torsor — <code>G</code> acting on itself by left
+multiplication — is INHABITED (it</td>
+<td><a href="src/DynadLean/Torsor.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/TransformationGroup.html"><code>DynadLean/TransformationGroup.lean</code></a></td>
+<td>64</td>
+<td>3</td>
+<td># Jaynes’ transformation-group priors, finite form</td>
+<td><a href="src/DynadLean/TransformationGroup.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/TypeInstance.html"><code>DynadLean/TypeInstance.lean</code></a></td>
+<td>104</td>
+<td>9</td>
+<td><code>Type u</code> is a Level 0 dynad category (Set is: it fails
+only</td>
+<td><a href="src/DynadLean/TypeInstance.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/UniversalNat.html"><code>DynadLean/UniversalNat.lean</code></a></td>
+<td>158</td>
+<td>10</td>
+<td># The ratio from ⊗-invariance alone (the FinSet core of §4)</td>
+<td><a href="src/DynadLean/UniversalNat.lean">raw</a></td>
+</tr>
+<tr>
+<td><a
+href="DynadLean/WeakP.html"><code>DynadLean/WeakP.lean</code></a></td>
+<td>116</td>
+<td>8</td>
+<td># Weak <code>P</code>: quantification without a valued
+<code>⊤</code> (§2.4 at <code>P ∌ ⊤</code>)</td>
+<td><a href="src/DynadLean/WeakP.lean">raw</a></td>
+</tr>
+</tbody>
+</table>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

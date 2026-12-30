@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Prior.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Prior.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Prior.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Prior/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Prior.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Prior.lean</code> · dynad-lean at <code>ca05b45</code> ·
+131 lines · 5 theorems and lemmas ·
+<a href="../src/DynadLean/Prior.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Level0
+import DynadLean.Pointed
+import DynadLean.FGModuleInstance
+import Mathlib.CategoryTheory.Limits.Shapes.Biproducts
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
+import Mathlib.Algebra.Category.FGModuleCat.Abelian
+import Mathlib.Algebra.Category.FGModuleCat.Limits
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+
+/-!
+# The prior a dynad category outputs (existence half)
+
+&quot;The prior is determined by the meaning.&quot; Mechanically: a dynad category V
+determines a rig of sizes R(V) — iso classes under ⊕ and ⊗ — and a MEAN on
+that rig gives `Q(A ⊆ X) = μ[A] / μ[X]`. When the mean is unique (R = ℕ:
+FinSet, fdHilb) the prior is a single number; when it is not (G-FinSet,
+R = the Burnside ring, means = marks) meaning alone does not pin a number,
+and the dynad says so.
+
+This file is the R = ℕ case: a `Size` structure — additive on parts,
+multiplicative on contexts, iso-invariant, nonzero on inhabited objects —
+and the derived `prior`, with the three desiderata as LEMMAS:
+Aut-invariance, invariance under context extension (this is where
+⊗-cancellation earns its place), and the sum rule on parts.
+
+UNIQUENESS — that any Q satisfying the desiderata equals this one — is the
+paper&#39;s main theorem and is NOT here.
+
+Instances: `FGModuleCat 𝕜` with `finrank` (here); `FintypeCat` with `card`
+(`FinSetInstance.lean`).
+-/
+
+open CategoryTheory MonoidalCategory Limits
+
+universe v u
+
+namespace Dynad
+
+variable {V : Type u} [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V]
+
+/-- An ℕ-valued size on a dynad category: the unique-mean case. Additive on
+coproducts (the sum rule needs the category extensive, not additive: FinSet has
+`⨿`, not `⊞`; in `FGModuleCat` the two agree). Refactored from biproducts
+2026-12-03. -/
+class Size (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V] where
+  size : V → ℕ
+  size_iso : ∀ {X Y : V}, (X ≅ Y) → size X = size Y
+  size_coprod : ∀ X Y : V, size (X ⨿ Y) = size X + size Y
+  size_tensor : ∀ X Y : V, size (X ⊗ Y) = size X * size Y
+  size_ne_zero_of_inhabited : ∀ {K : V}, Pointed K → size K ≠ 0
+
+export Size (size size_iso size_coprod size_tensor size_ne_zero_of_inhabited)
+
+/-! **Not an axiom: monotonicity.** `A ≤ E` as subobjects does not give `size A ≤ size E`
+from the four fields above — that needs `E ≅ A ⨿ (complement)`, which FinSet and
+FGModuleCat have and an abstract `Size` category need not. Every instance we use is
+monotone; the class does not say so. Add a `size_mono` field if a statement ever needs it
+(opus5&#39;s question, 2026-12-18). -/
+
+variable [Size V]
+
+/-- The prior of a part `A` of a context `X`: `size A / size X`. The
+morphism `A ↪ X` is irrelevant at this level — only the iso classes
+enter — which is itself a statement about what a prior may depend on. -/
+noncomputable def prior (A X : V) : ℚ := (size A : ℚ) / size X
+
+/-- Aut-invariance (and more: any iso of contexts, any iso of parts). -/
+theorem prior_iso {A A&#39; X X&#39; : V} (eA : A ≅ A&#39;) (eX : X ≅ X&#39;) :
+    prior A X = prior A&#39; X&#39; := by
+  unfold prior; rw [size_iso eA, size_iso eX]
+
+/-- Invariance under context extension by an inhabited `K`: the desideratum.
+`size K` cancels — this is ⊗-cancellation doing its one job. -/
+theorem prior_tensor {A X K : V} (hK : Pointed K) :
+    prior (A ⊗ K) (X ⊗ K) = prior A X := by
+  unfold prior
+  rw [size_tensor, size_tensor, Nat.cast_mul, Nat.cast_mul]
+  have h : (size K : ℚ) ≠ 0 := by exact_mod_cast size_ne_zero_of_inhabited hK
+  rw [mul_div_mul_right _ _ h]
+
+/-- The sum rule on parts: if `X ≅ A ⨿ B` and `X` is inhabited, the two
+parts&#39; priors sum to one. -/
+theorem prior_add {A B X : V} (e : X ≅ A ⨿ B) (hX : Pointed X) :
+    prior A X + prior B X = 1 := by
+  unfold prior
+  have hne := size_ne_zero_of_inhabited hX
+  rw [size_iso e, size_coprod] at hne
+  have h : ((size A : ℚ) + size B) ≠ 0 := by exact_mod_cast hne
+  rw [size_iso e, size_coprod, Nat.cast_add, ← add_div, div_self h]
+
+/-- Sizes compose: the prior of `A` in `B` times that of `B` in `X` is that
+of `A` in `X` — the chain rule&#39;s skeleton, at the level of sizes. -/
+theorem prior_mul {A B X : V} (hB : size B ≠ 0) :
+    prior A B * prior B X = prior A X := by
+  unfold prior
+  have h : (size B : ℚ) ≠ 0 := by exact_mod_cast hB
+  field_simp
+
+end Dynad
+
+namespace Dynad.FGModuleInstance
+
+open Module
+
+variable {𝕜 : Type u} [Field 𝕜]
+
+/-- The carrier of a biproduct in `FGModuleCat` has the product&#39;s finrank. -/
+lemma finrank_biprod (X Y : FGModuleCat.{u} 𝕜) :
+    finrank 𝕜 ((X ⊞ Y : FGModuleCat.{u} 𝕜) : Type u) = finrank 𝕜 X + finrank 𝕜 Y := by
+  -- X ⊞ Y ≅ X ⨯ Y in FGModuleCat; forget₂ preserves the product; in ModuleCat the
+  -- product is the module product; finrank_prod.
+  let F := forget₂ (FGModuleCat.{u} 𝕜) (ModuleCat.{u} 𝕜)
+  have e₁ : F.obj (X ⊞ Y) ≅ F.obj (X ⨯ Y) := F.mapIso (biprod.isoProd X Y)
+  have e₂ : F.obj (X ⨯ Y) ≅ F.obj X ⨯ F.obj Y := PreservesLimitPair.iso F X Y
+  have e₃ : F.obj X ⨯ F.obj Y ≅ ModuleCat.of 𝕜 (X × Y) :=
+    (biprod.isoProd (F.obj X) (F.obj Y)).symm ≪≫ ModuleCat.biprodIsoProd (F.obj X) (F.obj Y)
+  have := (e₁ ≪≫ e₂ ≪≫ e₃).toLinearEquiv.finrank_eq
+  rw [Module.finrank_prod] at this
+  exact this
+
+noncomputable instance : Size (FGModuleCat.{u} 𝕜) where
+  size X := finrank 𝕜 X
+  size_iso e := (FGModuleCat.isoToLinearEquiv e).finrank_eq
+  size_coprod X Y := by
+    rw [← finrank_biprod]
+    exact (FGModuleCat.isoToLinearEquiv (biprod.isoCoprod X Y)).finrank_eq.symm
+  size_tensor := finrank_tensorObj
+  size_ne_zero_of_inhabited hK :=
+    finrank_ne_zero_of_inhabited&#39; hK.inhabited&#39;
+
+end Dynad.FGModuleInstance
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

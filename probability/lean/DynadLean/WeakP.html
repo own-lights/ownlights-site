@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/WeakP.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/WeakP.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/WeakP.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/WeakP/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/WeakP.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/WeakP.lean</code> · dynad-lean at <code>ca05b45</code> ·
+116 lines · 8 theorems and lemmas ·
+<a href="../src/DynadLean/WeakP.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Prior
+import DynadLean.Gauge
+import Mathlib.Data.ENat.Basic
+
+/-!
+# Weak `P`: quantification without a valued `⊤` (§2.4 at `P ∌ ⊤`)
+
+Every instance so far sets `P` — the class of objects a quantification may
+divide by — to all inhabited objects, so `⊤` is a unit and `Q(A|⊤)` is a
+number. The no-`⊤` ontologies (improper priors, Haar on a non-compact group,
+the inflation measure, big-world anthropics, timeless QM) have objects of
+infinite size; a rig map to `ℚ` would kill them. The dial was always in the
+definition: take `P` smaller.
+
+Here sizes land in `ℕ∞`, `P := {X | size X ≠ ⊤}` (⊗-closed, contains `I`,
+automatically downward-closed — ash, 2026-12-15: &quot;⊗-closed + contains I is
+enough&quot;), and the prior is defined, and its four laws hold, exactly on `P`.
+`UniversalNat`&#39;s theorem already had finite denominators; the `⊤`-assumption
+lived only in `Prior.lean`&#39;s `Size : V → ℕ`, so the weakening is this file
+and nothing upstream. `Q(A|⊤)` is simply not a question the quantification
+answers; what survives globally are ratios at a unit — ash&#39;s gauge
+(`Gauge.lean`), which on a no-`⊤` ontology is not a decoration on the
+quantification but the quantification. The `ℝ≥0∞` (Lebesgue) case is a
+separate extension by base change along `ℕ∞ → ℝ≥0∞`. fable51, 2026-12-15,
+at Adele&#39;s ask, the definition agreed with ash.
+-/
+
+open CategoryTheory Limits MonoidalCategory
+
+namespace Dynad
+
+/-- Sizes in `ℕ∞`: a `Size` whose objects may be infinite. The laws are the
+same as `Size`&#39;s; `⊤ + n = ⊤` and `⊤ * n = ⊤` (`n ≠ 0`) are `ℕ∞`&#39;s own. -/
+class SizeTop (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V] where
+  size : V → ℕ∞
+  size_iso : ∀ {X Y : V}, (X ≅ Y) → size X = size Y
+  size_coprod : ∀ X Y : V, size (X ⨿ Y) = size X + size Y
+  size_tensor : ∀ X Y : V, size (X ⊗ Y) = size X * size Y
+  size_ne_zero_of_inhabited : ∀ {K : V}, Pointed K → size K ≠ 0
+
+namespace SizeTop
+
+variable {V : Type u} [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V] [SizeTop V]
+
+/-- `ℕ∞` bookkeeping: a nonzero finite value has nonzero `toNat`. -/
+theorem toNat_ne_zero_of {n : ℕ∞} (h0 : n ≠ 0) (ht : n ≠ ⊤) : n.toNat ≠ 0 := by
+  intro h
+  rcases ENat.toNat_eq_zero.mp h with h | h
+  · exact h0 h
+  · exact ht h
+
+/-- The units: objects of finite size. This is `P`. -/
+def Finite (X : V) : Prop := size X ≠ ⊤
+
+theorem finite_tensor {X K : V} (hX : Finite X) (hK : Finite K) : Finite (X ⊗ K) := by
+  unfold Finite at *; rw [size_tensor]; exact WithTop.mul_ne_top hX hK
+
+theorem finite_coprod_left {A B : V} (h : Finite (A ⨿ B)) : Finite A := by
+  unfold Finite at *; rw [size_coprod] at h; exact fun hA =&gt; h (ENat.add_eq_top.mpr (Or.inl hA))
+
+theorem finite_coprod_right {A B : V} (h : Finite (A ⨿ B)) : Finite B := by
+  unfold Finite at *; rw [size_coprod] at h; exact fun hB =&gt; h (ENat.add_eq_top.mpr (Or.inr hB))
+
+/-- The prior on `P`: `size A / size X` read in `ℚ` through `ENat.toNat`.
+Off `P` (`size X = ⊤`) `toNat` gives `0` and the value is `0/0 = 0` — a
+convention, not a claim; the theorems below all carry `Finite`. -/
+noncomputable def priorT (A X : V) : ℚ := ((size A).toNat : ℚ) / (size X).toNat
+
+theorem priorT_iso {A A&#39; X X&#39; : V} (eA : A ≅ A&#39;) (eX : X ≅ X&#39;) :
+    priorT A X = priorT A&#39; X&#39; := by
+  unfold priorT; rw [size_iso eA, size_iso eX]
+
+/-- Invariance under fresh extension by an inhabited UNIT `K ∈ P`. -/
+theorem priorT_tensor {A X K : V} (hK : Pointed K) (hKf : Finite K) (hAf : Finite A) (hXf : Finite X) :
+    priorT (A ⊗ K) (X ⊗ K) = priorT A X := by
+  unfold priorT
+  rw [size_tensor, size_tensor, ENat.toNat_mul, ENat.toNat_mul, Nat.cast_mul, Nat.cast_mul]
+  have h0 : size K ≠ 0 := size_ne_zero_of_inhabited hK
+  have h : ((size K).toNat : ℚ) ≠ 0 := by
+    exact_mod_cast toNat_ne_zero_of h0 hKf
+  rw [mul_div_mul_right _ _ h]
+
+/-- The sum rule on `P`: parts of a finite inhabited whole sum to one. -/
+theorem priorT_add {A B X : V} (e : X ≅ A ⨿ B) (hX : Pointed X) (hXf : Finite X) :
+    priorT A X + priorT B X = 1 := by
+  unfold priorT
+  have hAB : Finite (A ⨿ B) := by unfold Finite at *; rwa [← size_iso e]
+  have hA := finite_coprod_left hAB
+  have hB := finite_coprod_right hAB
+  have hne : size X ≠ 0 := size_ne_zero_of_inhabited hX
+  rw [size_iso e, size_coprod, ENat.toNat_add hA hB, Nat.cast_add, ← add_div]
+  have h : ((size A).toNat : ℚ) + (size B).toNat ≠ 0 := by
+    have : (size A + size B).toNat ≠ 0 := by
+      rw [← size_coprod, ← size_iso e]; exact toNat_ne_zero_of hne hXf
+    rw [ENat.toNat_add hA hB] at this; exact_mod_cast this
+  exact div_self h
+
+/-- Sizes compose on `P`: the chain rule&#39;s skeleton. -/
+theorem priorT_mul {A B X : V} (hB : size B ≠ 0) (hBf : Finite B) :
+    priorT A B * priorT B X = priorT A X := by
+  unfold priorT
+  have h : ((size B).toNat : ℚ) ≠ 0 := by exact_mod_cast toNat_ne_zero_of hB hBf
+  field_simp
+
+end SizeTop
+
+/-- Every `Size` is a `SizeTop` with no infinite objects: `P` is everything. -/
+instance (V : Type u) [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V] [Size V] :
+    SizeTop V where
+  size X := (Size.size X : ℕ∞)
+  size_iso e := by simp [Size.size_iso e]
+  size_coprod X Y := by simp [Size.size_coprod]
+  size_tensor X Y := by simp [Size.size_tensor]
+  size_ne_zero_of_inhabited h := by simpa using Size.size_ne_zero_of_inhabited h
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/BookProof.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/BookProof.lean
+from the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45,
+published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/BookProof.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/BookProof/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/BookProof.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/BookProof.lean</code> · dynad-lean at
+<code>ca05b45</code> · 98 lines · 7 theorems and lemmas ·
+<a href="../src/DynadLean/BookProof.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.SumRule
+
+/-!
+# The Book proof: a quantification is a ratio of a size, and the size is counting
+
+fable51 with Adele, Sat 2026-12-19 (after 16:35). `UniversalNat`/`SumRule` compute the fraction by
+the ratio trick. The Book shape (Adele, 2026-11-16) says WHY: the prior is a ratio of a *size* on
+the localised rig of iso-classes, and the only unital additive size is counting. Here, in the finite
+shadow, from a `SumQuant` (SWYM + fresh + chain + sum, via `MeanerSum.toSumQuant`) and using only
+`chain`, `sum`, `self_eq_one` and `zero_eq_zero` — never `one_eq_inv` or `eq_div`:
+* `unit_pos` — the unit part has positive share in every inhabited whole (induction on the whole,
+  from chain and sum alone).
+* `size` — μ x := 1 / q 1 x, the whole measured in the unit part.
+* `q_eq_size_div` — **Q is a ratio of sizes:** q a x = μ a / μ x (chain along 1 ≤ a ≤ x).
+* `size_add` — **μ is additive** (the sum rule read through the ratio form).
+* `size_eq_cast` — **a unital additive size is counting:** μ n = n (induction; the ℕ-shadow of
+  &quot;the only rig hom ℚ≥0 → ℚ≥0 is the identity&quot;).
+* `book` — hence q a x = a / x.
+Multiplicativity of μ (the fresh rule) is not needed for uniqueness over ℕ: additivity and the unit
+suffice — the Book&#39;s own remark that ⊕ gives addition and ⊗ gives the ratio.
+-/
+
+namespace Dynad
+
+namespace SumQuant
+
+variable (Q : SumQuant)
+
+/-- The unit part has positive share in every inhabited whole — from chain and sum alone. -/
+theorem unit_pos : ∀ x : ℕ, 0 &lt; x → 0 &lt; Q.q 1 x := by
+  intro x hx
+  induction x with
+  | zero =&gt; exact absurd hx (lt_irrefl 0)
+  | succ n ih =&gt;
+    rcases Nat.eq_zero_or_pos n with hn | hn
+    · subst hn; rw [Q.self_eq_one Nat.one_pos]; exact one_pos
+    · -- q 1 (n+1) = q 1 n · q n (n+1), and q n (n+1) = 1 − q 1 (n+1)
+      have hc : Q.q 1 n * Q.q n (n + 1) = Q.q 1 (n + 1) := Q.chain hn (Nat.le_succ n)
+      have hs : Q.q 1 (n + 1) + Q.q (n + 1 - 1) (n + 1) = 1 :=
+        Q.sum (Nat.one_le_iff_ne_zero.mpr (Nat.succ_ne_zero n)) (Nat.succ_pos n)
+      simp only [Nat.add_sub_cancel] at hs
+      have ihn := ih hn
+      by_contra hle
+      push_cast at hle
+      have h0 : Q.q 1 (n + 1) ≤ 0 := le_of_not_gt hle
+      -- then q n (n+1) = 1 − q 1 (n+1) ≥ 1, and q 1 n · q n (n+1) = q 1 (n+1) ≤ 0 with both factors &gt; 0
+      have hq : Q.q n (n + 1) ≥ 1 := by linarith
+      have : 0 &lt; Q.q 1 n * Q.q n (n + 1) := mul_pos ihn (by linarith)
+      linarith
+
+/-- The size of a whole: the reciprocal of the unit part&#39;s share. -/
+noncomputable def size (x : ℕ) : ℚ := 1 / Q.q 1 x
+
+theorem size_pos {x : ℕ} (hx : 0 &lt; x) : 0 &lt; Q.size x := by
+  unfold size; exact one_div_pos.mpr (Q.unit_pos x hx)
+
+/-- **Q is a ratio of sizes.** -/
+theorem q_eq_size_div {a x : ℕ} (ha : 0 &lt; a) (hax : a ≤ x) :
+    Q.q a x = Q.size a / Q.size x := by
+  have hc : Q.q 1 a * Q.q a x = Q.q 1 x := Q.chain ha hax
+  have h1a : Q.q 1 a ≠ 0 := (Q.unit_pos a ha).ne&#39;
+  have h1x : Q.q 1 x ≠ 0 := (Q.unit_pos x (lt_of_lt_of_le ha hax)).ne&#39;
+  unfold size
+  field_simp
+  linarith [hc]
+
+/-- **The size is additive** (the sum rule, read through the ratio form). -/
+theorem size_add {a b : ℕ} (ha : 0 &lt; a) (hb : 0 &lt; b) : Q.size (a + b) = Q.size a + Q.size b := by
+  have hs : Q.q a (a + b) + Q.q (a + b - a) (a + b) = 1 :=
+    Q.sum (Nat.le_add_right a b) (Nat.add_pos_left ha b)
+  rw [Nat.add_sub_cancel_left] at hs
+  rw [Q.q_eq_size_div ha (Nat.le_add_right a b),
+    Q.q_eq_size_div hb (Nat.le_add_left b a)] at hs
+  have hpos := Q.size_pos (Nat.add_pos_left ha b)
+  field_simp at hs
+  linarith
+
+theorem size_one : Q.size 1 = 1 := by
+  unfold size; rw [Q.self_eq_one Nat.one_pos]; norm_num
+
+/-- **A unital additive size is counting.** -/
+theorem size_eq_cast : ∀ n : ℕ, 0 &lt; n → Q.size n = n := by
+  intro n hn
+  induction n with
+  | zero =&gt; exact absurd hn (lt_irrefl 0)
+  | succ k ih =&gt;
+    rcases Nat.eq_zero_or_pos k with hk | hk
+    · subst hk; simpa using Q.size_one
+    · rw [Q.size_add hk Nat.one_pos, ih hk, Q.size_one]; push_cast; ring
+
+/-- **The Book.** -/
+theorem book {a x : ℕ} (hax : a ≤ x) (hx : 0 &lt; x) : Q.q a x = (a : ℚ) / x := by
+  rcases Nat.eq_zero_or_pos a with ha | ha
+  · subst ha; simp [Q.zero_eq_zero hx]
+  · rw [Q.q_eq_size_div ha hax, Q.size_eq_cast a ha, Q.size_eq_cast x hx]
+
+end SumQuant
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

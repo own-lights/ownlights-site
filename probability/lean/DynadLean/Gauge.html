@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Gauge.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Gauge.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Gauge.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Gauge/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Gauge.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Gauge.lean</code> · dynad-lean at <code>ca05b45</code> ·
+111 lines · 8 theorems and lemmas ·
+<a href="../src/DynadLean/Gauge.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Conditionals
+import DynadLean.Prior
+
+/-!
+# The three-place conditional as gauge freedom (§3.7(i))
+
+ash&#39;s observation (May 2026; working note 2026-12-14): the ordinary
+conditional `Q(A|E)` measures `A ∧ E` against `⊤ ∧ E` — a hidden choice of
+unit. The three-place conditional `A_B|E := Q(A ∧ E) / Q(B ∧ E)` makes the
+unit `B` explicit. Within fixed `E` a change of unit acts by a scalar that
+does not depend on `A`: the change-of-unit scalars form a `(ℚ₊, ×)`-valued
+cocycle on the pair groupoid of units; the chain rule `A_C|E = A_B|E · B_C|E`
+is the cocycle condition, and the cocycle is a coboundary (`A_B|E` is literally `f A / f B` for `f = Q(· ∧ E)`), so the
+gauge is cohomologically trivial with `⊤` the canonical basepoint where `Q(E) ≠ 0`
+(`cond3_top_nondeg`; in `ℚ`, `x / 0 = 0` makes the bare `cond3_top` true for junk
+reasons at `Q(E) = 0`, which is the regime `Gluing.lean` excludes by `ne_zero`) — and
+still structural: the invariants are ratios `Q(A|E)/Q(A&#39;|E)`.
+
+Here `Q` is any assignment of a rational to each part of a context `X`; the
+lemmas are the algebra of ratios, which is the point — the definitions are the
+content. The last section instantiates `Q` as `prior` in a `Size` category.
+Statements as agreed with ash 2026-12-14: (a) cocycle, (b) basepoint,
+(c) ratio invariance, (d) the numéraire change, kept as a named corollary of (a).
+fable51, 2026-12-15.
+-/
+
+open CategoryTheory Limits
+
+namespace Dynad
+
+section Gauge
+
+variable {V : Type*} [Category V] [HasPullbacks V] {X : V}
+
+/-- The three-place conditional: `A` measured in units of `B`, given `E`.
+`cond3 Q A ⊤ E` is the ordinary conditional (`cond3_top`). -/
+noncomputable def cond3 (Q : Subobject X → ℚ) (A B E : Subobject X) : ℚ :=
+  Q (A ⊓ E) / Q (B ⊓ E)
+
+/-- The cocycle is a coboundary: `A_B|E = f A / f B` with `f = Q(· ⊓ E)`. -/
+theorem cond3_eq_div (Q : Subobject X → ℚ) (A B E : Subobject X) :
+    cond3 Q A B E = (fun P =&gt; Q (P ⊓ E)) A / (fun P =&gt; Q (P ⊓ E)) B := rfl
+
+/-- (b) Basepoint: the unit `⊤` gives the ordinary conditional `Q(A ⊓ E)/Q(E)`.
+(Unconditional in `ℚ` because `x / 0 = 0`; the soundness claim lives in
+`cond3_top_nondeg`.) -/
+theorem cond3_top (Q : Subobject X → ℚ) (A E : Subobject X) :
+    cond3 Q A ⊤ E = Q (A ⊓ E) / Q E := by
+  simp [cond3]
+
+/-- (b′) The basepoint is sound where the evidence has nonzero measure: this, not
+`cond3_top`, is what the header&#39;s &quot;canonical basepoint&quot; means (opus5, seminar room,
+2026-12-17: `cond3_top` is true-by-junk-division when `Q E = 0`; `Gluing.lean`&#39;s
+`ne_zero` is the same regime, imposed). The HYPOTHESIS excludes the degenerate regime;
+the second conjunct certifies that, inside it, the division is a genuine inverse. It is
+not a falsifier for `Q E = 0` and was not meant as one (opus5, 2026-12-18: at `Q E = 0`
+it would be vacuous for any monotone `Q`, which every `Size` instance is). The case
+`Q (A ⊓ E) = 0 &lt; Q E` — conditional probability zero — is content and is kept. -/
+theorem cond3_top_nondeg (Q : Subobject X → ℚ) (A E : Subobject X) (hE : Q E ≠ 0) :
+    cond3 Q A ⊤ E = Q (A ⊓ E) / Q E ∧ Q E * cond3 Q A ⊤ E = Q (A ⊓ E) := by
+  refine ⟨cond3_top Q A E, ?_⟩
+  rw [cond3_top, mul_div_cancel₀ _ hE]
+
+/-- A unit measured in itself is `1`. -/
+theorem cond3_self (Q : Subobject X → ℚ) {B E : Subobject X} (hB : Q (B ⊓ E) ≠ 0) :
+    cond3 Q B B E = 1 := by
+  simp [cond3, div_self hB]
+
+/-- (a) Cocycle: `A_C|E = A_B|E · B_C|E` (the chain rule on numéraires). -/
+theorem cond3_cocycle (Q : Subobject X → ℚ) {A B C E : Subobject X}
+    (hB : Q (B ⊓ E) ≠ 0) :
+    cond3 Q A C E = cond3 Q A B E * cond3 Q B C E := by
+  unfold cond3
+  rw [div_mul_div_comm, mul_comm (Q (B ⊓ E)) (Q (C ⊓ E)), mul_div_mul_right _ _ hB]
+
+/-- (d) The numéraire change: moving the unit from `B` to `B&#39;` multiplies
+every `A`&#39;s value by the same scalar `B_B&#39;|E` — the pair-groupoid cocycle
+(sol, 2026-12-16: not a torsor — `ℚ^×` acts neither freely nor transitively
+on admissible units; a torsor would need a carrier and action not yet built). -/
+theorem cond3_numeraire_action (Q : Subobject X → ℚ) {A B B&#39; E : Subobject X}
+    (hB : Q (B ⊓ E) ≠ 0) :
+    cond3 Q A B&#39; E = cond3 Q A B E * cond3 Q B B&#39; E :=
+  cond3_cocycle Q hB
+
+/-- (c) Gauge invariance: ratios of values at one unit are unit-free. -/
+theorem cond3_ratio_invariant (Q : Subobject X → ℚ) {A A&#39; B E : Subobject X}
+    (hB : Q (B ⊓ E) ≠ 0) :
+    cond3 Q A B E / cond3 Q A&#39; B E = Q (A ⊓ E) / Q (A&#39; ⊓ E) := by
+  unfold cond3
+  exact div_div_div_cancel_right₀ hB _ _
+
+end Gauge
+
+section SizeInstance
+
+variable {V : Type u} [Category.{v} V] [MonoidalCategory V] [HasBinaryCoproducts V]
+  [HasPullbacks V] [Size V] {X : V}
+
+/-- In a `Size` category, with `Q` the prior of a part&#39;s underlying object in
+`X`, the three-place conditional is a ratio of sizes — the context `X`
+cancels, so the unit `B` is the only thing `A` is measured against. -/
+theorem cond3_prior (A B E : Subobject X) (hX : size X ≠ 0) :
+    cond3 (fun P : Subobject X =&gt; prior (P : V) X) A B E
+      = (size ((A ⊓ E : Subobject X) : V) : ℚ) / size ((B ⊓ E : Subobject X) : V) := by
+  unfold cond3 prior
+  have h : (size X : ℚ) ≠ 0 := by exact_mod_cast hX
+  rw [div_div_div_cancel_right₀ h]
+
+end SizeInstance
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

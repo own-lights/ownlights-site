@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/Torsor.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/Torsor.lean from
+the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45, published
+with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/Torsor.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/Torsor/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/Torsor.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/Torsor.lean</code> · dynad-lean at <code>ca05b45</code>
+· 87 lines · 7 theorems and lemmas ·
+<a href="../src/DynadLean/Torsor.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.ActionInstance
+import DynadLean.Fresh
+
+/-!
+The `G`-torsor — `G` acting on itself by left multiplication — is INHABITED (it
+has a point, so the unique map to the unit is epi) but NOT POINTED for any
+nontrivial `G` (a point of a `G`-set is a fixed point, and a torsor has none).
+
+So the torsor is exactly where the two settings of the dial part:
+`StrongFlatExtension` governs it (`torsor_fresh`); `FlatExtension` does not say.
+This is the Lean form of the paragraph in `Fresh.lean`.
+-/
+
+open CategoryTheory MonoidalCategory Limits Dynad
+
+universe u
+
+namespace Dynad.ActionInstance
+
+section Monoid
+variable {G : Type u} [Monoid G]
+
+/-- Elements of the unit `G`-set are all equal. -/
+lemma unit_subsingleton (a b : (𝟙_ (Action (Type u) G)).V) : a = b := by
+  revert a b
+  rw [Action.tensorUnit_V]
+  intro a b
+  rfl
+
+/-- The map to the unit. -/
+def toUnit (K : Action (Type u) G) : K ⟶ 𝟙_ (Action (Type u) G) where
+  hom := TypeCat.ofHom (fun _ =&gt; (PUnit.unit : (𝟙_ (Action (Type u) G)).V))
+  comm := fun _ =&gt; rfl
+
+/-- A `G`-set with an element is inhabited in the dynad sense. -/
+lemma inhabited&#39;_of_nonempty {K : Action (Type u) G} (h : Nonempty K.V) : Inhabited&#39; K := by
+  refine ⟨toUnit K, ?_⟩
+  apply (Action.forget (Type u) G).epi_of_epi_map (f := toUnit K)
+  rw [CategoryTheory.epi_iff_surjective]
+  intro u
+  obtain ⟨k⟩ := h
+  exact ⟨k, unit_subsingleton (G := G) _ _⟩
+
+/-- A pointed `G`-set has a fixed point. -/
+lemma exists_fixed_of_pointed {K : Action (Type u) G} (h : Pointed K) :
+    ∃ k : K.V, ∀ g : G, K.ρ g k = k := by
+  obtain ⟨s, p, -⟩ := h
+  have hu : Nonempty ((𝟙_ (Action (Type u) G)).V) := by
+    rw [Action.tensorUnit_V]; exact ⟨PUnit.unit⟩
+  obtain ⟨u⟩ := hu
+  refine ⟨s.hom u, fun g =&gt; ?_⟩
+  have := congrFun (congrArg (fun φ =&gt; (ConcreteCategory.hom φ : _ → _)) (s.comm g)) u
+  simp only [types_comp_apply] at this
+  rw [← this, unit_subsingleton ((𝟙_ (Action (Type u) G)).ρ g u) u]
+
+/-- Conversely, a fixed point makes a `G`-set pointed. -/
+lemma pointed_of_fixed {K : Action (Type u) G} (k : K.V) (hk : ∀ g : G, K.ρ g k = k) :
+    Pointed K := by
+  refine ⟨⟨TypeCat.ofHom (fun _ =&gt; k), fun g =&gt; ?_⟩, toUnit K, ?_⟩
+  · ext u; exact (hk g).symm
+  · ext u; exact unit_subsingleton _ _
+
+end Monoid
+
+section Torsor
+
+variable (G : Type u) [Group G]
+
+theorem torsor_inhabited&#39; : Inhabited&#39; (Action.ofMulAction G G) :=
+  inhabited&#39;_of_nonempty ⟨(1 : G)⟩
+
+theorem torsor_not_pointed [Nontrivial G] : ¬ Pointed (Action.ofMulAction G G) := by
+  intro h
+  obtain ⟨k, hk⟩ := exists_fixed_of_pointed h
+  obtain ⟨g, hg⟩ := exists_ne (1 : G)
+  apply hg
+  let k&#39; : G := k
+  have hk&#39; : g * k&#39; = k&#39; := hk g
+  exact mul_eq_right.mp hk&#39;
+
+/-- The torsor is fresh — under the Strong reading, by the axiom. -/
+theorem torsor_fresh : Fresh (Action.ofMulAction G G) :=
+  Fresh.of_strongFlatExtension (torsor_inhabited&#39; G)
+
+end Torsor
+
+end Dynad.ActionInstance
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

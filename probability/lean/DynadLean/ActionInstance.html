@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/ActionInstance.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of
+DynadLean/ActionInstance.lean from the dynad-lean library (Lean 4 /
+Mathlib) at commit ca05b45, published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/ActionInstance.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/ActionInstance/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/ActionInstance.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/ActionInstance.lean</code> · dynad-lean at
+<code>ca05b45</code> · 154 lines · 7 theorems and lemmas ·
+<a href="../src/DynadLean/ActionInstance.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.TypeInstance
+import Mathlib.CategoryTheory.Action.Monoidal
+import Mathlib.CategoryTheory.Action.Limits
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
+import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
+
+/-!
+`Action (Type u) G` — `G`-sets — is a `StrongFlatExtension` category: every
+inhabited `G`-set `K` is governed, the `G`-torsor included. This is the setting
+where the Burnside collapse `t(t−2) = 0 ⇒ t = 2` and Jaynes&#39; indifference are
+supposed to become theorems rather than docstrings (2026-11-29 plan).
+
+Method: everything is transported along `Action.forget`, which is faithful
+(reflects monos) and preserves limits (preserves monos and pullbacks). A
+subobject of a `G`-set is determined by the range of its underlying map, because
+an inclusion of ranges lifts to an equivariant map (`mk_le_mk_iff_range`).
+-/
+
+open CategoryTheory MonoidalCategory Limits Dynad
+
+universe u
+
+namespace Dynad.ActionInstance
+
+variable {G : Type u} [Monoid G]
+
+/-- A general fact: the meet of two subobjects is represented by the pullback. -/
+theorem _root_.CategoryTheory.Subobject.mk_pullbackFst_comp_eq_inf
+    {C : Type*} [Category C] [HasPullbacks C] {A B X : C} (f : A ⟶ X) (g : B ⟶ X)
+    [Mono f] [Mono g] :
+    haveI : Mono (pullback.fst f g ≫ f) := mono_comp _ _
+    Subobject.mk (pullback.fst f g ≫ f) = Subobject.mk f ⊓ Subobject.mk g := by
+  have : Mono (pullback.fst f g ≫ f) := mono_comp _ _
+  apply le_antisymm
+  · apply le_inf
+    · exact Subobject.mk_le_mk_of_comm (pullback.fst f g) rfl
+    · exact Subobject.mk_le_mk_of_comm (pullback.snd f g) pullback.condition.symm
+  · set s := Subobject.mk f ⊓ Subobject.mk g
+    have h₁ : s ≤ Subobject.mk f := inf_le_left
+    have h₂ : s ≤ Subobject.mk g := inf_le_right
+    refine Subobject.le_mk_of_comm
+      (pullback.lift (Subobject.ofLEMk s f h₁) (Subobject.ofLEMk s g h₂) (by simp)) ?_
+    rw [← Category.assoc, pullback.lift_fst, Subobject.ofLEMk_comp]
+
+lemma mono_iff {A X : Action (Type u) G} (m : A ⟶ X) : Mono m ↔ Mono m.hom := by
+  constructor
+  · intro h; exact (Action.forget (Type u) G).map_mono m
+  · intro h; exact (Action.forget (Type u) G).mono_of_mono_map h
+
+lemma mk_le_mk_iff_range {A B X : Action (Type u) G} (m₁ : A ⟶ X) (m₂ : B ⟶ X)
+    [Mono m₁] [Mono m₂] :
+    Subobject.mk m₁ ≤ Subobject.mk m₂ ↔ Set.range m₁.hom ⊆ Set.range m₂.hom := by
+  constructor
+  · intro h
+    have hc : (Subobject.ofMkLEMk m₁ m₂ h).hom ≫ m₂.hom = m₁.hom := by
+      rw [← Action.comp_hom, Subobject.ofMkLEMk_comp]
+    rw [← hc, types_comp, Set.range_comp]
+    exact Set.image_subset_range _ _
+  · intro h
+    haveI hm₁ : Mono m₁.hom := (mono_iff m₁).mp ‹_›
+    haveI hm₂ : Mono m₂.hom := (mono_iff m₂).mp ‹_›
+    -- the inclusion of ranges is an inequality of subobjects in Type, whence a map k
+    have hle : Subobject.mk m₁.hom ≤ Subobject.mk m₂.hom := by
+      rw [← (Types.subobjectEquivSet X.V).le_iff_le, TypeInstance.equivSet_mk,
+        TypeInstance.equivSet_mk]
+      exact h
+    let k : A.V ⟶ B.V := Subobject.ofMkLEMk m₁.hom m₂.hom hle
+    have hk&#39; : k ≫ m₂.hom = m₁.hom := Subobject.ofMkLEMk_comp hle
+    refine Subobject.mk_le_mk_of_comm ⟨k, fun g =&gt; ?_⟩ (by ext; simp [hk&#39;])
+    -- equivariance of k, by cancelling the mono m₂.hom
+    rw [← cancel_mono m₂.hom, Category.assoc, hk&#39;, Category.assoc, m₂.comm, ← Category.assoc,
+      hk&#39;, m₁.comm]
+
+lemma mk_eq_mk_iff_range {A B X : Action (Type u) G} (m₁ : A ⟶ X) (m₂ : B ⟶ X)
+    [Mono m₁] [Mono m₂] :
+    Subobject.mk m₁ = Subobject.mk m₂ ↔ Set.range m₁.hom = Set.range m₂.hom := by
+  rw [le_antisymm_iff, Set.Subset.antisymm_iff, mk_le_mk_iff_range, mk_le_mk_iff_range]
+
+lemma inhabited_nonempty {K : Action (Type u) G} (h : Inhabited&#39; K) : Nonempty K.V := by
+  obtain ⟨p, hp⟩ := h
+  -- forget preserves colimits, hence epis; an epi in Type is surjective
+  have hp&#39; : Epi ((Action.forget (Type u) G).map p) := (Action.forget (Type u) G).map_epi p
+  rw [CategoryTheory.epi_iff_surjective] at hp&#39;
+  have hu : Nonempty ((𝟙_ (Action (Type u) G)).V) := by
+    rw [Action.tensorUnit_V]; exact ⟨PUnit.unit⟩
+  obtain ⟨u⟩ := hu
+  obtain ⟨k, -⟩ := hp&#39; u
+  exact ⟨k⟩
+
+lemma range_pullbackFst_comp {A B X : Action (Type u) G} (m₁ : A ⟶ X) (m₂ : B ⟶ X) :
+    Set.range (pullback.fst m₁ m₂ ≫ m₁).hom = Set.range m₁.hom ∩ Set.range m₂.hom := by
+  have h := PreservesPullback.iso_hom_fst (Action.forget (Type u) G) m₁ m₂
+  set F := Action.forget (Type u) G with hF
+  have e : F.map (pullback.fst m₁ m₂ ≫ m₁) =
+      (PreservesPullback.iso F m₁ m₂).hom ≫
+        (pullback.fst (F.map m₁) (F.map m₂) ≫ F.map m₁) := by
+    rw [← Category.assoc, h, Functor.map_comp]
+  have e&#39; : (pullback.fst m₁ m₂ ≫ m₁).hom =
+      (PreservesPullback.iso F m₁ m₂).hom ≫ (pullback.fst m₁.hom m₂.hom ≫ m₁.hom) := e
+  rw [e&#39;, types_comp, Set.range_comp, ← TypeInstance.range_pullbackFst_comp]
+  have hs : Function.Surjective ((PreservesPullback.iso F m₁ m₂).hom) :=
+    (CategoryTheory.epi_iff_surjective _).mp inferInstance
+  rw [hs.range_eq, Set.image_univ]
+
+lemma mono_whiskerRight&#39; {A X : Action (Type u) G} (m : A ⟶ X) (K : Action (Type u) G)
+    (hm : Mono m) : Mono (m ▷ K) := by
+  rw [mono_iff] at hm ⊢
+  exact TypeInstance.mono_whiskerRight&#39; m.hom K.V hm
+
+instance : DynadCategory (Action (Type u) G) where
+  mono_whiskerRight := mono_whiskerRight&#39;
+
+noncomputable instance : StrongFlatExtension (Action (Type u) G) where
+  mono_whiskerRight := mono_whiskerRight&#39;
+  extend_coprod {K} _ := by
+    -- through the forgetful functor: it preserves and reflects binary coproducts,
+    -- and `(− ⊗ K) ⋙ forget = forget ⋙ (− × K.V)` on the nose.
+    haveI : PreservesColimitsOfShape (Discrete WalkingPair)
+        (tensorRight K ⋙ Action.forget (Type u) G) :=
+      preservesColimitsOfShape_of_natIso
+        (F := Action.forget (Type u) G ⋙ tensorRight K.V) (Iso.refl _)
+    exact preservesColimitsOfShape_of_reflects_of_preserves (tensorRight K) (Action.forget (Type u) G)
+  extend_injective := by
+    intro A B X K m₁ m₂ _ _ hK
+    have := DynadCategory.mono_whiskerRight m₁ K ‹_›
+    have := DynadCategory.mono_whiskerRight m₂ K ‹_›
+    intro h
+    rw [mk_eq_mk_iff_range] at h ⊢
+    change Set.range (m₁.hom ▷ K.V) = Set.range (m₂.hom ▷ K.V) at h
+    rw [TypeInstance.range_whiskerRight, TypeInstance.range_whiskerRight] at h
+    obtain ⟨k⟩ := inhabited_nonempty hK
+    ext x
+    constructor
+    · intro hx
+      have : (x, k) ∈ Set.range m₂.hom ×ˢ (Set.univ : Set K.V) := h ▸ ⟨hx, trivial⟩
+      exact this.1
+    · intro hx
+      have : (x, k) ∈ Set.range m₁.hom ×ˢ (Set.univ : Set K.V) := h.symm ▸ ⟨hx, trivial⟩
+      exact this.1
+  extend_inf := by
+    intro A B X K m₁ m₂ _ _ hK
+    have h₁ := DynadCategory.mono_whiskerRight m₁ K ‹_›
+    have h₂ := DynadCategory.mono_whiskerRight m₂ K ‹_›
+    have : Mono (pullback.fst m₁ m₂ ≫ m₁) := mono_comp _ _
+    have := DynadCategory.mono_whiskerRight (pullback.fst m₁ m₂ ≫ m₁) K inferInstance
+    rw [← Subobject.mk_pullbackFst_comp_eq_inf, mk_eq_mk_iff_range]
+    rw [range_pullbackFst_comp]
+    change Set.range ((pullback.fst m₁ m₂ ≫ m₁).hom ▷ K.V) =
+      Set.range (m₁.hom ▷ K.V) ∩ Set.range (m₂.hom ▷ K.V)
+    rw [TypeInstance.range_whiskerRight, TypeInstance.range_whiskerRight,
+      TypeInstance.range_whiskerRight, range_pullbackFst_comp, Set.prod_inter_prod,
+      Set.univ_inter]
+
+end Dynad.ActionInstance
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

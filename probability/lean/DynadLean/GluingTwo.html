@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/GluingTwo.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/GluingTwo.lean
+from the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45,
+published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/GluingTwo.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/GluingTwo/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/GluingTwo.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/GluingTwo.lean</code> · dynad-lean at
+<code>ca05b45</code> · 147 lines · 5 theorems and lemmas ·
+<a href="../src/DynadLean/GluingTwo.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Gluing
+
+/-!
+# Naming is gluing at weak `P`: two slice families glue along a bridged overlap
+
+fable51, 2026-12-17 (afternoon; from the failed self-probing merge in the naming toy). A unit
+that knows WHERE IT HAS BEEN is a quantification at weak `P` — a `SliceFamily` on its own
+evidence `P`. &quot;Are these two units the same function?&quot; is then the sheaf question: do two
+families on `P₁` and `P₂` that AGREE on `P₁ ∩ P₂` glue to one family on `P₁ ∪ P₂`?
+
+**Theorem (`glue`).** Yes, when the overlap is BRIDGED: every comparable mixed pair
+`E ∈ P₁`, `E&#39; ∈ P₂` with `E ≤ E&#39;` (and symmetrically) has a member of the overlap between
+them. The glued family restricts to each (`glue_q_left`, `glue_q_right`) and is the only one
+that does (`glue_unique`).
+
+**What the hypothesis says about naming.** Agreement alone is not enough; the two pieces of
+evidence must SHARE a slice that sits between any two they would have to compare through.
+When `P₁ ∩ P₂ = ∅` there is nothing to bridge with: that is the 8-cell case of the toy (two
+tables with no common cell), where no criterion can recognize sameness — not a failure of
+the detector, a theorem about the evidence. Naming from partial evidence needs overlapping
+evidence; a unit&#39;s confidence off its own `P` is not evidence (it is `x / 0 = 0` wearing a
+number).
+
+**Place in the larger picture** (ash, 2026-12-17). `Bridged` is the common-refinement condition
+on covers: `P₁ ∩ P₂` is cofinal in every interval `[E, E&#39;]` across the two evidences (the
+Čech 1-simplex factors through the overlap). This file is the `n = 2` case of Čech descent,
+where `H¹` is trivially zero — two opens glue whenever they agree on the overlap — and the
+content is `Bridged`, which makes &quot;agree on the overlap&quot; well-defined. For three families,
+pairwise agreement is NOT enough: the pairwise gluings must agree on the triple overlap
+(`δ¹ = 0`). In general: a quantification at weak `P` exists globally iff the local
+quantifications on the cover form an `H¹`-trivial cocycle. For a DIRECTED `P` the nerve is
+contractible and the obstruction vanishes (that is why `ratio_glues` needs no cocycle
+axiom); for non-directed evidence — improper priors, inflation, big-world anthropics — `H¹`
+is the genuine obstruction to a global quantification.
+
+**Pieces used.** `compat` twice through the bridge `M`, `ne_zero` of each family at the
+bridge, and the agreement at `M` — the mixed-pair identity `bridge_eq`.
+-/
+
+open CategoryTheory Limits Classical
+
+namespace Dynad
+
+section GluingTwo
+
+variable {V : Type*} [Category V] [HasPullbacks V] {X : V}
+variable {P₁ P₂ : Set (Subobject X)}
+
+/-- Two families agree on the overlap of their evidence. -/
+def Agree (F₁ : SliceFamily P₁) (F₂ : SliceFamily P₂) : Prop :=
+  ∀ M ∈ P₁ ∩ P₂, ∀ A, F₁.q M A = F₂.q M A
+
+theorem Agree.symm {F₁ : SliceFamily P₁} {F₂ : SliceFamily P₂} (h : Agree F₁ F₂) : Agree F₂ F₁ :=
+  fun M hM A =&gt; (h M ⟨hM.2, hM.1⟩ A).symm
+
+/-- The overlap is bridged: any comparable mixed pair has an overlap member between them. -/
+def Bridged (P₁ P₂ : Set (Subobject X)) : Prop :=
+  (∀ E ∈ P₁, ∀ E&#39; ∈ P₂, E ≤ E&#39; → ∃ M ∈ P₁ ∩ P₂, E ≤ M ∧ M ≤ E&#39;) ∧
+  (∀ E ∈ P₂, ∀ E&#39; ∈ P₁, E ≤ E&#39; → ∃ M ∈ P₁ ∩ P₂, E ≤ M ∧ M ≤ E&#39;)
+
+/-- **The mixed-pair identity.** Through a bridge `M`, `F`&#39;s slice over `E` is read off `G`&#39;s
+slice over `E&#39;` exactly as `compat` would demand, and the denominator is nonzero. -/
+theorem bridge_eq {P Q : Set (Subobject X)} (F : SliceFamily P) (G : SliceFamily Q)
+    (hA : ∀ M ∈ P ∩ Q, ∀ A, F.q M A = G.q M A)
+    {E E&#39; M : Subobject X} (hE : E ∈ P) (hE&#39; : E&#39; ∈ Q) (hM : M ∈ P ∩ Q) (h1 : E ≤ M) (h2 : M ≤ E&#39;) :
+    G.q E&#39; E ≠ 0 ∧ ∀ A, F.q E A = G.q E&#39; (A ⊓ E) / G.q E&#39; E := by
+  have nFM : F.q M E ≠ 0 := F.ne_zero E hE M hM.1 h1
+  have nGM : G.q E&#39; M ≠ 0 := G.ne_zero M hM.2 E&#39; hE&#39; h2
+  -- G&#39;s slice over M, read from E&#39;
+  have gME : G.q M E = G.q E&#39; E / G.q E&#39; M := by
+    rw [G.compat M hM.2 E&#39; hE&#39; h2 E, inf_eq_left.mpr h1]
+  have nGE : G.q E&#39; E ≠ 0 := by
+    intro h0
+    have : G.q M E = 0 := by rw [gME, h0, zero_div]
+    exact nFM (by rw [hA M hM E]; exact this)
+  refine ⟨nGE, fun A =&gt; ?_⟩
+  have fEA : F.q E A = F.q M (A ⊓ E) / F.q M E := F.compat E hE M hM.1 h1 A
+  have gMA : G.q M (A ⊓ E) = G.q E&#39; (A ⊓ E) / G.q E&#39; M := by
+    rw [G.compat M hM.2 E&#39; hE&#39; h2 (A ⊓ E), inf_eq_left.mpr (le_trans inf_le_right h1)]
+  rw [fEA, hA M hM (A ⊓ E), hA M hM E, gMA, gME, div_div_div_cancel_right₀ nGM]
+
+/-- The glued family on `P₁ ∪ P₂`. -/
+noncomputable def glue (F₁ : SliceFamily P₁) (F₂ : SliceFamily P₂) (hA : Agree F₁ F₂)
+    (hB : Bridged P₁ P₂) : SliceFamily (P₁ ∪ P₂) where
+  q E A := if E ∈ P₁ then F₁.q E A else F₂.q E A
+  norm E hE := by
+    by_cases h1 : E ∈ P₁
+    · simp only [h1, if_true]; exact F₁.norm E h1
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      simp only [h1, if_false]; exact F₂.norm E h2
+  loc E hE A := by
+    by_cases h1 : E ∈ P₁
+    · simp only [h1, if_true]; exact F₁.loc E h1 A
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      simp only [h1, if_false]; exact F₂.loc E h2 A
+  ne_zero E hE E&#39; hE&#39; hle := by
+    by_cases h1 : E ∈ P₁ &lt;;&gt; by_cases h1&#39; : E&#39; ∈ P₁
+    · simp only [h1&#39;, if_true]; exact F₁.ne_zero E h1 E&#39; h1&#39; hle
+    · have h2&#39; : E&#39; ∈ P₂ := hE&#39;.resolve_left h1&#39;
+      obtain ⟨M, hM, hEM, hME&#39;⟩ := hB.1 E h1 E&#39; h2&#39; hle
+      simp only [h1&#39;, if_false]; exact (bridge_eq F₁ F₂ hA h1 h2&#39; hM hEM hME&#39;).1
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      obtain ⟨M, hM, hEM, hME&#39;⟩ := hB.2 E h2 E&#39; h1&#39; hle
+      simp only [h1&#39;, if_true]
+      exact (bridge_eq F₂ F₁ hA.symm h2 h1&#39; ⟨hM.2, hM.1⟩ hEM hME&#39;).1
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      have h2&#39; : E&#39; ∈ P₂ := hE&#39;.resolve_left h1&#39;
+      simp only [h1&#39;, if_false]; exact F₂.ne_zero E h2 E&#39; h2&#39; hle
+  compat E hE E&#39; hE&#39; hle A := by
+    by_cases h1 : E ∈ P₁ &lt;;&gt; by_cases h1&#39; : E&#39; ∈ P₁
+    · simp only [h1, h1&#39;, if_true]; exact F₁.compat E h1 E&#39; h1&#39; hle A
+    · have h2&#39; : E&#39; ∈ P₂ := hE&#39;.resolve_left h1&#39;
+      obtain ⟨M, hM, hEM, hME&#39;⟩ := hB.1 E h1 E&#39; h2&#39; hle
+      simp only [h1, h1&#39;, if_true, if_false]
+      exact (bridge_eq F₁ F₂ hA h1 h2&#39; hM hEM hME&#39;).2 A
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      obtain ⟨M, hM, hEM, hME&#39;⟩ := hB.2 E h2 E&#39; h1&#39; hle
+      simp only [h1, h1&#39;, if_true, if_false]
+      exact (bridge_eq F₂ F₁ hA.symm h2 h1&#39; ⟨hM.2, hM.1⟩ hEM hME&#39;).2 A
+    · have h2 : E ∈ P₂ := hE.resolve_left h1
+      have h2&#39; : E&#39; ∈ P₂ := hE&#39;.resolve_left h1&#39;
+      simp only [h1, h1&#39;, if_false]; exact F₂.compat E h2 E&#39; h2&#39; hle A
+
+theorem glue_q_left (F₁ : SliceFamily P₁) (F₂ : SliceFamily P₂) (hA : Agree F₁ F₂) (hB : Bridged P₁ P₂)
+    {E : Subobject X} (hE : E ∈ P₁) (A : Subobject X) : (glue F₁ F₂ hA hB).q E A = F₁.q E A := by
+  simp [glue, hE]
+
+theorem glue_q_right (F₁ : SliceFamily P₁) (F₂ : SliceFamily P₂) (hA : Agree F₁ F₂) (hB : Bridged P₁ P₂)
+    {E : Subobject X} (hE : E ∈ P₂) (A : Subobject X) : (glue F₁ F₂ hA hB).q E A = F₂.q E A := by
+  by_cases h1 : E ∈ P₁
+  · simp [glue, h1, hA E ⟨h1, hE⟩ A]
+  · simp [glue, h1]
+
+/-- **Uniqueness.** Any family on the union that restricts to both is the glued one. -/
+theorem glue_unique (F₁ : SliceFamily P₁) (F₂ : SliceFamily P₂) (hA : Agree F₁ F₂) (hB : Bridged P₁ P₂)
+    (G : SliceFamily (P₁ ∪ P₂)) (hG₁ : ∀ E ∈ P₁, ∀ A, G.q E A = F₁.q E A)
+    (hG₂ : ∀ E ∈ P₂, ∀ A, G.q E A = F₂.q E A) :
+    ∀ E ∈ P₁ ∪ P₂, ∀ A, G.q E A = (glue F₁ F₂ hA hB).q E A := by
+  intro E hE A
+  by_cases h1 : E ∈ P₁
+  · rw [glue_q_left F₁ F₂ hA hB h1, hG₁ E h1]
+  · have h2 : E ∈ P₂ := hE.resolve_left h1
+    rw [glue_q_right F₁ F₂ hA hB h2, hG₂ E h2]
+
+end GluingTwo
+
+end Dynad
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

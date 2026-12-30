@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/TypeInstance.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/TypeInstance.lean
+from the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45,
+published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/TypeInstance.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/TypeInstance/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/TypeInstance.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/TypeInstance.lean</code> · dynad-lean at
+<code>ca05b45</code> · 104 lines · 9 theorems and lemmas ·
+<a href="../src/DynadLean/TypeInstance.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Level0
+import DynadLean.Pointed
+import Mathlib.CategoryTheory.Monoidal.Types.Basic
+import Mathlib.CategoryTheory.Subobject.Types
+import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+import Mathlib.CategoryTheory.Monoidal.Closed.Types
+import Mathlib.CategoryTheory.Monoidal.Closed.Braided
+import Mathlib.CategoryTheory.Adjunction.Limits
+
+/-!
+`Type u` is a Level 0 dynad category (Set is: it fails only
+quantifiability, which is not a Level 0 clause).  Every `Subobject.mk`
+equality is transported along `Types.subobjectEquivSet` to an equality
+of `Set.range`.
+-/
+
+open CategoryTheory MonoidalCategory Limits Dynad
+
+universe u
+
+namespace Dynad.TypeInstance
+
+attribute [local instance] subtype_val_mono
+
+/-- The inverse direction is definitional: a set `s` goes to `Subobject.mk Subtype.val`. -/
+lemma equivSet_symm_apply {X : Type u} (s : Set X) :
+    (Types.subobjectEquivSet X).symm s = Subobject.mk (↾(Subtype.val : s → X)) := by
+  rfl
+
+lemma equivSet_symm_range {A X : Type u} (m : A ⟶ X) [Mono m] :
+    (Types.subobjectEquivSet X).symm (Set.range m) = Subobject.mk m := by
+  rw [equivSet_symm_apply]
+  have hm : Function.Injective m := (CategoryTheory.mono_iff_injective m).mp ‹_›
+  exact Subobject.mk_eq_mk_of_comm _ _ (Equiv.ofInjective m hm).toIso.symm (by
+    ext x
+    simp [types_comp_apply, Equiv.apply_ofInjective_symm])
+
+/-- THE BRIDGE: `Subobject.mk m` as a set is the range of `m`. -/
+lemma equivSet_mk {A X : Type u} (m : A ⟶ X) [Mono m] :
+    Types.subobjectEquivSet X (Subobject.mk m) = Set.range m := by
+  rw [← equivSet_symm_range m, OrderIso.apply_symm_apply]
+
+lemma mk_eq_mk_iff_range {A B X : Type u} (m₁ : A ⟶ X) (m₂ : B ⟶ X) [Mono m₁] [Mono m₂] :
+    Subobject.mk m₁ = Subobject.mk m₂ ↔ Set.range m₁ = Set.range m₂ := by
+  rw [← (Types.subobjectEquivSet X).injective.eq_iff, equivSet_mk, equivSet_mk]
+
+lemma equivSet_inf {X : Type u} (s t : Subobject X) :
+    Types.subobjectEquivSet X (s ⊓ t) = Types.subobjectEquivSet X s ∩ Types.subobjectEquivSet X t :=
+  (Types.subobjectEquivSet X).map_inf s t
+
+lemma range_whiskerRight {A X : Type u} (m : A ⟶ X) (K : Type u) :
+    Set.range (m ▷ K) = Set.range m ×ˢ (Set.univ : Set K) := by
+  ext ⟨x, k⟩
+  simp only [Set.mem_range, Set.mem_prod, Set.mem_univ, and_true, whiskerRight_apply,
+    types_tensorObj_def, Prod.ext_iff]
+  constructor
+  · rintro ⟨⟨a, k&#39;⟩, h1, h2⟩; exact ⟨a, h1⟩
+  · rintro ⟨a, ha⟩; exact ⟨⟨a, k⟩, ha, rfl⟩
+
+lemma mono_whiskerRight&#39; {A X : Type u} (m : A ⟶ X) (K : Type u) (hm : Mono m) : Mono (m ▷ K) := by
+  rw [CategoryTheory.mono_iff_injective] at hm ⊢
+  rintro ⟨a, k⟩ ⟨a&#39;, k&#39;⟩ h
+  simp only [whiskerRight_apply, types_tensorObj_def, Prod.ext_iff] at h
+  exact Prod.ext (hm h.1) h.2
+
+lemma inhabited_nonempty {K : Type u} (h : Inhabited&#39; K) : Nonempty K := by
+  obtain ⟨p, hp⟩ := h
+  rw [CategoryTheory.epi_iff_surjective] at hp
+  obtain ⟨k, -⟩ := hp PUnit.unit
+  exact ⟨k⟩
+
+lemma range_pullbackFst_comp {A B X : Type u} (m₁ : A ⟶ X) (m₂ : B ⟶ X) :
+    Set.range (pullback.fst m₁ m₂ ≫ m₁) = Set.range m₁ ∩ Set.range m₂ := by
+  rw [types_comp, Set.range_comp, Types.range_pullbackFst, Set.image_preimage_eq_range_inter]
+
+noncomputable instance : StrongFlatExtension (Type u) where
+  mono_whiskerRight := mono_whiskerRight&#39;
+  extend_coprod _ := inferInstance
+  extend_injective := by
+    intro A B X K m₁ m₂ _ _ hK
+    have := mono_whiskerRight&#39; m₁ K ‹_›; have := mono_whiskerRight&#39; m₂ K ‹_›
+    intro h
+    rw [mk_eq_mk_iff_range] at h ⊢
+    rw [range_whiskerRight, range_whiskerRight] at h
+    obtain ⟨k⟩ := inhabited_nonempty hK
+    ext x
+    constructor
+    · intro hx
+      have : (x, k) ∈ Set.range m₂ ×ˢ (Set.univ : Set K) := h ▸ ⟨hx, trivial⟩
+      exact this.1
+    · intro hx
+      have : (x, k) ∈ Set.range m₁ ×ˢ (Set.univ : Set K) := h.symm ▸ ⟨hx, trivial⟩
+      exact this.1
+  extend_inf := by
+    intro A B X K m₁ m₂ _ _ hK
+    have := mono_whiskerRight&#39; m₁ K ‹_›; have := mono_whiskerRight&#39; m₂ K ‹_›
+    have : Mono (pullback.fst m₁ m₂ ≫ m₁) := mono_comp _ _
+    have := mono_whiskerRight&#39; (pullback.fst m₁ m₂ ≫ m₁) K inferInstance
+    apply (Types.subobjectEquivSet _).injective
+    rw [equivSet_inf, equivSet_mk, equivSet_mk, equivSet_mk, range_whiskerRight,
+      range_whiskerRight, range_whiskerRight, range_pullbackFst_comp, Set.prod_inter_prod,
+      Set.univ_inter]
+
+end Dynad.TypeInstance
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>

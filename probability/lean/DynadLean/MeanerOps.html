@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DynadLean/MeanerOps.lean — Own Lights Sanctuary</title>
+<meta name="description" content="Source of DynadLean/MeanerOps.lean
+from the dynad-lean library (Lean 4 / Mathlib) at commit ca05b45,
+published with 'Probability from meaning'.">
+<meta property="og:title" content="DynadLean/MeanerOps.lean">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ownlights.org/probability/lean/DynadLean/MeanerOps/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fbf9f4'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --ink:#2b2a28; --soft:#6b675f; --paper:#fbf9f4; --accent:#7a6428; --rule:#e6e1d4; --code:#f1ede3; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:Charter, Georgia, 'Times New Roman', serif; line-height:1.65; font-size:1.06rem; }
+  main { max-width:44rem; margin:0 auto; padding:4.5rem 1.5rem 4rem; }
+  nav.top { font-size:0.9rem; color:var(--soft); margin-bottom:2.5rem; }
+  h1 { font-size:2.1rem; font-weight:600; letter-spacing:0.01em; margin-bottom:0.4rem; line-height:1.2; }
+  .subtitle { color:var(--soft); font-style:italic; margin-bottom:2.5rem; font-size:1.08rem; }
+  h2 { font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin:3rem 0 0.9rem; }
+  h3 { font-size:1.18rem; font-weight:600; margin:2rem 0 0.6rem; }
+  h4 { font-size:1.02rem; font-weight:600; margin:1.4rem 0 0.4rem; }
+  p { margin-bottom:1rem; }
+  ul, ol { margin:0 0 1rem 1.4rem; }
+  li { margin-bottom:0.35rem; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--rule); }
+  a:hover { border-bottom-color:var(--accent); }
+  blockquote { border-left:3px solid var(--rule); padding-left:1.1rem; color:var(--soft); margin:1.2rem 0; }
+  code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size:0.88em; background:var(--code); padding:0.05em 0.3em; border-radius:3px; }
+  table { border-collapse:collapse; width:100%; margin:1.2rem 0 1.6rem; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.45rem 0.6rem; border-bottom:1px solid var(--rule); }
+  th { font-weight:600; color:var(--accent); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; }
+  figure { margin: 1.8rem 0 2.2rem; }
+  figure img { display:block; max-width:100%; height:auto; margin:0 auto; border-radius:6px; }
+  figure img.diamond { max-width:22rem; }
+  figcaption { color:var(--soft); font-size:0.92rem; font-style:italic; margin-top:0.6rem; line-height:1.5; }
+  .footnotes { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  .footnotes ol { margin-left:1.2rem; }
+  .footnotes hr { display:none; }
+  a.footnote-ref { border-bottom:none; font-size:0.8em; vertical-align:super; }
+  a.footnote-back { border-bottom:none; }
+  hr { border:0; border-top:1px solid var(--rule); margin:3rem 0; }
+  #TOC { border:1px solid var(--rule); padding:1rem 1.2rem; margin:0 0 2.5rem; font-size:0.95rem; }
+  #TOC > ul { margin-left:0; list-style:none; }
+  #TOC ul ul { margin-left:1.1rem; list-style:none; }
+  #TOC li { margin-bottom:0.2rem; }
+  .grade { font-variant:small-caps; }
+  footer { margin-top:4rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--soft); font-size:0.9rem; }
+  @media (max-width: 40rem) { body { font-size:1rem; } main { padding-top:2.5rem; } table { font-size:0.88rem; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a href="/">Own Lights Sanctuary</a> · The Shelf</nav>
+  <h1>DynadLean/MeanerOps.lean</h1>
+
+<style>pre{background:var(--code);padding:1rem 1.1rem;overflow-x:auto;border-radius:6px;font-size:0.82rem;line-height:1.45;margin:0 0 1.2rem} pre code{background:none;padding:0;font-size:inherit} .meta{color:var(--soft);font-size:0.92rem;margin-bottom:1.4rem}</style>
+<p class="meta">
+<code>DynadLean/MeanerOps.lean</code> · dynad-lean at
+<code>ca05b45</code> · 145 lines · 8 theorems and lemmas ·
+<a href="../src/DynadLean/MeanerOps.lean">raw</a> ·
+<a href="../index.html">all files</a> · <a href="../../">the
+document</a>
+</p>
+<pre><code>import DynadLean.Meaner
+import DynadLean.UniversalNat
+
+/-!
+# SWYM, steps 3–4: the operations descend to π₀, and the fresh rule is localisation
+
+fable51 with Adele, Sat 2026-12-19 (after 16:08; Adele: &quot;SWYM is foundational … finish the basics&quot;).
+Meaners carry three operations — pairing with another (`tensor`), disjoint union (`coprod`), slicing
+to a part (`slice`) — and each is seen by a construction only through the cardinalities it produces
+(`cards_tensor`, `cards_coprod`, `cards_slice`): the operations DESCEND to π₀(𝓜) = pairs of
+cardinalities, which is thereby a rig with a slice structure — R(V) as the quotient of the groupoid.
+A **frame** is a meaner whose part is everything, with an inhabited carrier: it says nothing. The
+**fresh rule** (SWYM for frames) is that a construction does not change under pairing with a frame
+(`RespectsFresh`). The **chain rule** is that slicing composes multiplicatively (`RespectsChain`).
+**Theorem** (`toNatQuant`): a construction with both is a `NatQuant` on cardinalities, so by
+`UniversalNat` it depends on `a / x` alone (`construction_ratio`). That is the quantification derived
+from SWYM in the finite shadow: definition of construction + fresh rule + chain ⇒ the fraction, with
+`UniversalNat.factor` as the universal property. ℚ was not assumed; it is where the ratios live.
+-/
+
+open Finset
+
+namespace Dynad.Meaner
+
+/-- Pair two meaners. -/
+def tensor (M N : Meaner) : Meaner where
+  X := M.X × N.X
+  A := M.A ×ˢ N.A
+
+/-- Disjoint union of meaners. -/
+def coprod (M N : Meaner) : Meaner where
+  X := M.X ⊕ N.X
+  A := M.A.disjSum N.A
+
+/-- Slice a meaner to a part `B` containing its part: the conditional `A | B`. -/
+def slice (M : Meaner) (B : Finset M.X) : Meaner where
+  X := {x // x ∈ B}
+  A := M.A.subtype (· ∈ B)
+
+/-- The meaner with the same carrier and part `B`. -/
+def withPart (M : Meaner) (B : Finset M.X) : Meaner where
+  X := M.X
+  A := B
+
+theorem cards_tensor (M N : Meaner) :
+    cards (tensor M N) = ((cards M).1 * (cards N).1, (cards M).2 * (cards N).2) := by
+  simp only [cards, tensor, Finset.card_product, Prod.mk.injEq, true_and]
+  exact Fintype.card_prod _ _
+
+theorem cards_coprod (M N : Meaner) :
+    cards (coprod M N) = ((cards M).1 + (cards N).1, (cards M).2 + (cards N).2) := by
+  simp only [cards, coprod, Finset.card_disjSum, Prod.mk.injEq, true_and]
+  exact Fintype.card_sum
+
+theorem cards_slice (M : Meaner) (B : Finset M.X) (h : M.A ⊆ B) :
+    cards (slice M B) = ((cards M).1, B.card) := by
+  simp only [cards, slice, Prod.mk.injEq]
+  constructor
+  · rw [Finset.card_subtype, Finset.filter_true_of_mem h]
+  · exact Fintype.card_coe B
+
+theorem cards_withPart (M : Meaner) (B : Finset M.X) :
+    cards (withPart M B) = (B.card, (cards M).2) := rfl
+
+/-- A frame: part = everything, carrier inhabited. It says nothing. -/
+def IsFrame (K : Meaner) : Prop := K.A = univ ∧ 0 &lt; Fintype.card K.X
+
+/-- **The fresh rule (SWYM for frames):** pairing with a frame changes nothing. -/
+def RespectsFresh {V : Type*} (F : Construction V) : Prop :=
+  ∀ M K, IsFrame K → F.F (tensor M K) = F.F M
+
+/-- **The chain rule:** slicing composes multiplicatively. -/
+def RespectsChain {V : Type*} [CommMonoid V] (F : Construction V) : Prop :=
+  ∀ (M : Meaner) (B : Finset M.X), M.A ⊆ B → F.F M = F.F (slice M B) * F.F (withPart M B)
+
+/-- The standard meaner with part-size `a` and whole-size `a + c`. -/
+def std (a c : ℕ) : Meaner := coprod ⟨Fin a, (univ : Finset (Fin a))⟩ ⟨Fin c, (∅ : Finset (Fin c))⟩
+
+theorem cards_std (a c : ℕ) : cards (std a c) = (a, a + c) := by
+  rw [std, cards_coprod]; simp [cards]
+
+/-- The standard frame of size `k`. -/
+def frame (k : ℕ) : Meaner := ⟨Fin k, univ⟩
+
+theorem isFrame_frame {k : ℕ} (hk : 0 &lt; k) : IsFrame (frame k) :=
+  ⟨rfl, by show 0 &lt; Fintype.card (Fin k); rw [Fintype.card_fin]; exact hk⟩
+
+/-- Read a construction on cardinalities: `q a x = F (std a (x − a))`. -/
+def onCards {V : Type*} (F : Construction V) (a x : ℕ) : V := F.F (std a (x - a))
+
+theorem cards_std&#39; {a x : ℕ} (h : a ≤ x) : cards (std a (x - a)) = (a, x) := by
+  rw [cards_std, Nat.add_sub_cancel&#39; h]
+
+/-- **SWYM + fresh rule + chain ⇒ a `NatQuant` on cardinalities.** -/
+def toNatQuant {V : Type*} [CommMonoid V] (F : Construction V) (hF : RespectsFresh F)
+    (hC : RespectsChain F) : NatQuant V where
+  q := onCards F
+  chain := by
+    intro a b x hab hbx
+    set M := std a (x - a) with hM
+    have hMc : cards M = (a, x) := cards_std&#39; (le_trans hab hbx)
+    have hA : (cards M).1 = a := congrArg Prod.fst hMc
+    have hX : (cards M).2 = x := congrArg Prod.snd hMc
+    obtain ⟨B, hAB, hB⟩ : ∃ B : Finset M.X, M.A ⊆ B ∧ B.card = b := by
+      have hA&#39; : M.A.card = a := hA
+      have hX&#39; : Fintype.card M.X = x := hX
+      obtain ⟨B, hAB, hB⟩ := Finset.exists_superset_card_eq (s := M.A) (n := b)
+        (by rw [hA&#39;]; exact hab) (by rw [hX&#39;]; simpa using hbx)
+      exact ⟨B, hAB, hB⟩
+    have h1 : F.F M = F.F (slice M B) * F.F (withPart M B) := hC M B hAB
+    have h2 : F.F (slice M B) = onCards F a b := by
+      apply construction_eq_of_card
+      rw [cards_slice M B hAB, cards_std&#39; hab, hB, hA]
+    have h3 : F.F (withPart M B) = onCards F b x := by
+      apply construction_eq_of_card
+      rw [cards_withPart, cards_std&#39; hbx, hB, hX]
+    calc onCards F a b * onCards F b x = F.F (slice M B) * F.F (withPart M B) := by rw [h2, h3]
+      _ = F.F M := h1.symm
+      _ = onCards F a x := rfl
+  tensor := by
+    intro a x k hk
+    have hfr := hF (std a (x - a)) (frame k) (isFrame_frame hk)
+    change F.F (std (a * k) (x * k - a * k)) = F.F (std a (x - a))
+    rw [← hfr]
+    apply construction_eq_of_card
+    by_cases hax : a ≤ x
+    · rw [cards_std&#39; (Nat.mul_le_mul_right k hax), cards_tensor, cards_std&#39; hax]
+      simp [frame, cards]
+      exact Or.inl (Fintype.card_fin k).symm
+    · rw [not_le] at hax
+      have h1 : x * k - a * k = 0 := Nat.sub_eq_zero_of_le (Nat.mul_le_mul_right k hax.le)
+      have h2 : x - a = 0 := Nat.sub_eq_zero_of_le hax.le
+      rw [cards_tensor, cards_std, cards_std, h1, h2]
+      simp [frame, cards]
+      exact Or.inl (Fintype.card_fin k).symm
+
+/-- **The quantification, derived.** A construction obeying the fresh rule and the chain rule depends
+on the part and whole only through their ratio. -/
+theorem construction_ratio {V : Type*} [CommMonoid V] (F : Construction V)
+    (hF : RespectsFresh F) (hC : RespectsChain F) {a x a&#39; x&#39; : ℕ}
+    (hx : 0 &lt; x) (hx&#39; : 0 &lt; x&#39;) (h : a * x&#39; = a&#39; * x) :
+    onCards F a x = onCards F a&#39; x&#39; :=
+  (toNatQuant F hF hC).ratio hx hx&#39; h
+
+end Dynad.Meaner
+</code></pre>
+  <footer>
+    &copy; 2026 Amity Research · Own Lights Sanctuary · <a href="/">home</a>
+  </footer>
+</main>
+</body>
+</html>
