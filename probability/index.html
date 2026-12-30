@@ -333,7 +333,7 @@ Q(A|E) + Q(¬A|E) = 1 when E ≅ A ⊞ ¬A and E is <em>inhabited</em>. Saying
 what you mean, applied to exclusive-or.</li>
 </ul>
 <p>The first two make the construction depend on a/x alone; the third
-fixes the remaining gauge r ↦ r^t and gives a/x exactly.
+fixes the remaining gauge r ↦ r<sup>t</sup> and gives a/x exactly.
 <strong>[Lean]</strong> The word <em>inhabited</em> is load-bearing:
 stated on an empty carrier the sum rule contradicts the chain rule.<a
 href="#fn5" class="footnote-ref" id="fnref5"
@@ -388,27 +388,29 @@ coproducts; in G-sets through the forgetful functor.
 alone make a quantification factor through the universal one by a
 multiplicative map g on fractions; with monotonicity — no part is more
 probable than the whole — the comparative <em>order</em> is forced
-outright, and g is r ↦ r^t for some t &gt; 0 (a monotone completely
-multiplicative function on the positive integers is n ↦ n^t: for m, n ≥
-2 and any k, pick j with n^j ≤ m^k &lt; n^{j+1}; then log f(m)/log f(n)
-and log m/log n both lie in [j/k, (j+1)/k] for every k, hence are
-equal<a href="#fn6" class="footnote-ref" id="fnref6"
+outright, and g is r ↦ r<sup>t</sup> for some t &gt; 0 (a monotone
+completely multiplicative function on the positive integers is n ↦
+n<sup>t</sup>: for m, n ≥ 2 and any k, pick j with n<sup>j</sup> ≤
+m<sup>k</sup> &lt; n<sup>j</sup>+1^; then log f(m)/log f(n) and log
+m/log n both lie in [j/k, (j+1)/k] for every k, hence are equal<a
+href="#fn6" class="footnote-ref" id="fnref6"
 role="doc-noteref"><sup>6</sup></a>). The sum rule only sets t = 1.
 <strong>[Lean]</strong> for the factoring and the order;
 <strong>[paper]</strong> for the squeeze.</p>
 <p><em>What the sum rule buys, exactly.</em> The fresh rule and the
 chain rule are equations in the multiplicative monoid of values; neither
-mentions +. So nothing built from them alone can fix t: Q and Q^t
-satisfy every rule above, for every t &gt; 0.</p>
+mentions +. So nothing built from them alone can fix t: Q and
+Q<sup>t</sup> satisfy every rule above, for every t &gt; 0.</p>
 <p>That freedom is harmless as long as it is the only freedom. The maps
-r ↦ r^t, t &gt; 0, are exactly the order-preserving automorphisms of
-(ℝ&gt;0, ×, ≤), the value structure in which the chain rule, the fresh
-rule and the comparative order are stated. So Q and Q^t agree on every
-statement the theory can form — the same independences, the same
-comparisons, the same factoring through the rig. They are one theory
-written in two scales. The only statements that see t are additive ones
-— “A-or-B weighs twice A when A and B are equiprobable and exclusive” —
-and <em>exclusive</em> is what ⊞ supplies. Hence:</p>
+r ↦ r<sup>t</sup>, t &gt; 0, are exactly the order-preserving
+automorphisms of (ℝ&gt;0, ×, ≤), the value structure in which the chain
+rule, the fresh rule and the comparative order are stated. So Q and
+Q<sup>t</sup> agree on every statement the theory can form — the same
+independences, the same comparisons, the same factoring through the rig.
+They are one theory written in two scales. The only statements that see
+t are additive ones — “A-or-B weighs twice A when A and B are
+equiprobable and exclusive” — and <em>exclusive</em> is what ⊞ supplies.
+Hence:</p>
 <blockquote>
 <p>Without partitions, the prior is unique up to isomorphism of
 theories; with partitions, up to nothing.</p>
@@ -434,12 +436,13 @@ href="#fn7" class="footnote-ref" id="fnref7"
 role="doc-noteref"><sup>7</sup></a> for two worlds 0 &lt; 1 the objects
 are maps X₀ → X₁, the rig is the monoid semiring of (ℕ, ×), its rig maps
 to ℝ≥0 are the completely multiplicative functions, and with
-monotonicity exactly n ↦ n^s, s ≥ 0. So the prior on the undecided part
-is (a/b)^s with s free — a dial, not a list of marks — because T_a ⊆ T_b
-has no complement and the sum rule never fires. That is this section’s
-theorem seen from inside an ontology that cannot say “exclusive”: the
-gauge t is all the freedom there is, and “no single meaner” means one
-free exponent. <strong>[paper, one case]</strong></p>
+monotonicity exactly n ↦ n<sup>s</sup>, s ≥ 0. So the prior on the
+undecided part is (a/b)<sup>s</sup> with s free — a dial, not a list of
+marks — because T_a ⊆ T_b has no complement and the sum rule never
+fires. That is this section’s theorem seen from inside an ontology that
+cannot say “exclusive”: the gauge t is all the freedom there is, and “no
+single meaner” means one free exponent. <strong>[paper, one
+case]</strong></p>
 </section>
 <section id="the-proof-in-the-order-the-ideas-arrive" class="level3">
 <h3>3. The proof, in the order the ideas arrive</h3>
@@ -480,7 +483,7 @@ and breaks the product <strong>[Lean]</strong> — a lone two-point set
 has no forced ½; a fresh companion is what forces Laplace.</li>
 </ul>
 <p>⊗ has now done all it can: g is any multiplicative map on fractions,
-and r ↦ r^t is still allowed.</p>
+and r ↦ r<sup>t</sup> is still allowed.</p>
 <p><strong>Step 4 — the sum rule makes g a rig homomorphism.</strong>
 For a ⊞ b ↪ y: q(a,y) + q(b,y) = (q(a, a⊞b) + q(b, a⊞b))·q(a⊞b, y) =
 q(a⊞b, y), so q(−, y) is additive. q(x,x) is idempotent, hence 0 or 1,
@@ -505,18 +508,18 @@ to R[P⁻¹]. <strong>[Lean]</strong></p>
 prior is unique iff R(𝐕)[P⁻¹] has exactly one unital rig map to ℝ≥0 —
 iff C(R) is a single point. FinSet and fdHilb: R = ℕ, one map, one
 prior. G-FinSet: R is the Burnside rig, and its rig maps to ℝ≥0 (all
-rational-valued) are Burnside’s <em>marks</em> φ_H(X) = |X^H|, one per
-conjugacy class of subgroups H ≤ G — that the marks are <em>all</em> the
-rig maps is Burnside’s classical theorem, <strong>[paper,
-classical]</strong>, not re-proved here. With <em>pointed</em> = “has a
-fixed point”, every mark survives localisation: the priors on G-sets are
-the marks, one per gauge subgroup, none forced. With <em>inhabited</em>
-= “nonempty” instead, the G-torsor counts as fresh and kills every mark
-but counting. <strong>[Lean]</strong> for: each mark is a
-quantification, the fresh torsor leaves only counting, and the torsor is
-not pointed. A G-torsor is nonempty but has no fixed point, so extension
-by it is refused: the definition declining to treat a gauge choice as a
-fresh variable. ∎</p>
+rational-valued) are Burnside’s <em>marks</em> φ_H(X) = |X<sup>H</sup>|,
+one per conjugacy class of subgroups H ≤ G — that the marks are
+<em>all</em> the rig maps is Burnside’s classical theorem,
+<strong>[paper, classical]</strong>, not re-proved here. With
+<em>pointed</em> = “has a fixed point”, every mark survives
+localisation: the priors on G-sets are the marks, one per gauge
+subgroup, none forced. With <em>inhabited</em> = “nonempty” instead, the
+G-torsor counts as fresh and kills every mark but counting.
+<strong>[Lean]</strong> for: each mark is a quantification, the fresh
+torsor leaves only counting, and the torsor is not pointed. A G-torsor
+is nonempty but has no fixed point, so extension by it is refused: the
+definition declining to treat a gauge choice as a fresh variable. ∎</p>
 </section>
 <section id="corollaries" class="level3">
 <h3>4. Corollaries</h3>
@@ -545,9 +548,10 @@ followed by localisation — two left adjoints — which is why it exists
 and is unique; it is Lawvere’s passage from extensive quantities (sizes,
 covariant along ⊔) to intensive ones (ratios); R(𝐕) is the Grothendieck
 rig of the ontology (the Burnside rig is K₀ of G-sets) and a
-quantification is a character of it; Sub : 𝐕^op → meet-semilattices is a
-hyperdoctrine, conditioning is substitution, and the fresh rule is a
-Beck–Chevalley condition. <strong>[paper]</strong></p></li>
+quantification is a character of it; Sub : 𝐕<sup>op</sup> →
+meet-semilattices is a hyperdoctrine, conditioning is substitution, and
+the fresh rule is a Beck–Chevalley condition.
+<strong>[paper]</strong></p></li>
 </ol>
 <hr />
 </section>
@@ -571,11 +575,11 @@ forced ½ is real <strong>[Lean]</strong>; a fresh companion is what
 makes the coin fair.</p>
 <p><strong>3.2 Bernoulli vs Laplace is one quotient</strong> (the second
 figure of Part I). Sequences {0,1}^N — counting gives the binomial
-C(N,k)/2^N — versus compositions {0,1}^N / S_N — counting gives 1/(N+1).
-The S_N-orbits are exactly the fibres of the count: the two priors are
-the same quantification on two ontologies that differ in which states
-are told apart. <strong>[Lean]</strong> Maxwell–Boltzmann vs
-Bose–Einstein is the same fork (particles that can or cannot be told
+C(N,k)/2<sup>N</sup> — versus compositions {0,1}^N / S_N — counting
+gives 1/(N+1). The S_N-orbits are exactly the fibres of the count: the
+two priors are the same quantification on two ontologies that differ in
+which states are told apart. <strong>[Lean]</strong> Maxwell–Boltzmann
+vs Bose–Einstein is the same fork (particles that can or cannot be told
 apart); Fermi–Dirac adds a constraint on combining (no two in one state)
 and has not been worked out. <strong>[spec]</strong> for the particles
 row.</p>
@@ -587,13 +591,13 @@ pushforward of counting on a finite transformation group: uniform in the
 location, uniform in log σ for the scale. <strong>[Lean]</strong></p>
 <p><strong>3.5 Symmetry does not force indifference: the marks.</strong>
 On G-sets the quantifications are Burnside’s marks, one per conjugacy
-class of subgroups H: φ_H(X) = |X^H|, the number of states fixed by H
-(that these are all of them is Burnside’s theorem, <strong>[paper,
-classical]</strong>). Counting (H = 1) is one of them. The others are
-the priors of a meaner for whom the gauge is <em>not</em> a mere label —
-for whom two positions related by the symmetry are different states.
-Jaynes’ argument assumes the gauge is fresh; said out loud, that is a
-choice of ontology, and it is the only assumption.
+class of subgroups H: φ_H(X) = |X<sup>H</sup>|, the number of states
+fixed by H (that these are all of them is Burnside’s theorem,
+<strong>[paper, classical]</strong>). Counting (H = 1) is one of them.
+The others are the priors of a meaner for whom the gauge is <em>not</em>
+a mere label — for whom two positions related by the symmetry are
+different states. Jaynes’ argument assumes the gauge is fresh; said out
+loud, that is a choice of ontology, and it is the only assumption.
 <strong>[Lean]</strong> each mark is a prior; the fresh torsor leaves
 only counting; the torsor is not pointed.</p>
 <p><strong>3.6 Priors with no total: improper priors, Haar on a
