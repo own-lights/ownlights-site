@@ -14,7 +14,6 @@ import DynadLean.Pointed
 import DynadLean.Flat
 import DynadLean.Comparative
 import DynadLean.Fresh
-import DynadLean.Factored
 import DynadLean.FinSetInstance
 import DynadLean.Marks
 import DynadLean.QuotientFork
