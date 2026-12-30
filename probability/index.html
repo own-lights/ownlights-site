@@ -334,7 +334,7 @@ Q(A|E) + Q(¬A|E) = 1 when E ≅ A ⊞ ¬A and E is <em>inhabited</em>. Saying
 what you mean, applied to exclusive-or.</li>
 </ul>
 <p>The first two make the construction depend on a/x alone; the third
-fixes the remaining gauge r ↦ r<sup>t</sup> and gives a/x exactly.
+fixes the remaining gauge r ↦ r<sup>t</sup> and gives a/x.
 <strong>[Lean]</strong> The word <em>inhabited</em> is load-bearing:
 stated on an empty carrier the sum rule contradicts the chain rule.<a
 href="#fn5" class="footnote-ref" id="fnref5"
@@ -367,10 +367,10 @@ that “everything” has a finite value. Drop that, and a quantification at
 for each E ∈ P, each normalised at its own E and related by the chain
 rule between slices. A global Q is a <em>section</em> of that family: it
 exists when the family glues (automatically, if P is directed), it is
-unique up to one nonzero scalar, and ⊤ ∈ P is exactly what fixes the
-scalar. <strong>[Lean]</strong> Improper priors, Haar measure on a
-non-compact group and the inflation measure are the cases without a
-valued whole (Part III, §3.6).</p>
+unique up to one nonzero scalar, and ⊤ ∈ P is what fixes the scalar.
+<strong>[Lean]</strong> Improper priors, Haar measure on a non-compact
+group and the inflation measure are the cases without a valued whole
+(Part III, §3.6).</p>
 <p><em>Where distributivity enters.</em> For R(𝐕) to be a rig, ⊗ must
 distribute over ⊞. The theorem uses this in one place only — where the
 sum rule meets the fresh rule — in the form “the extension of a
@@ -426,8 +426,7 @@ primes.</p>
 It is Say What You Mean applied to the ontology’s second operation: ⊞ is
 part of what the ontology says — “these alternatives exclude each other
 and together exhaust E” — and a construction that forgets ⊞ has not said
-what the ontology means, exactly as one that forgot ⊗ would not
-have.</p>
+what the ontology means, as one that forgot ⊗ would not have.</p>
 <p>Where an ontology has no exclusive-or — no complements: up-sets of a
 poset, intuitionistic worlds — the framework does not fail; it predicts.
 Only the multiplicative half applies, and the surviving quantifications
@@ -436,13 +435,12 @@ href="#fn7" class="footnote-ref" id="fnref7"
 role="doc-noteref"><sup>7</sup></a> for two worlds 0 &lt; 1 the objects
 are maps X₀ → X₁, the rig is the monoid semiring of (ℕ, ×), its rig maps
 to ℝ≥0 are the completely multiplicative functions, and with
-monotonicity exactly n ↦ n<sup>s</sup>, s ≥ 0. So the prior on the
-undecided part is (a/b)<sup>s</sup> with s free — a dial, not a list of
-marks — because T_a ⊆ T_b has no complement and the sum rule never
-fires. That is this section’s theorem seen from inside an ontology that
-cannot say “exclusive”: the gauge t is all the freedom there is, and “no
-single meaner” means one free exponent. <strong>[paper, one
-case]</strong></p>
+monotonicity n ↦ n<sup>s</sup>, s ≥ 0. So the prior on the undecided
+part is (a/b)<sup>s</sup> with s free — a dial, not a list of marks —
+because T_a ⊆ T_b has no complement and the sum rule never fires. That
+is this section’s theorem seen from inside an ontology that cannot say
+“exclusive”: the gauge t is all the freedom there is, and “no single
+meaner” means one free exponent. <strong>[paper, one case]</strong></p>
 </section>
 <section id="the-proof-in-the-order-the-ideas-arrive" class="level3">
 <h3>3. The proof, in the order the ideas arrive</h3>
@@ -472,7 +470,7 @@ this legitimate). Then:</p>
 <ul>
 <li><em>(ratio)</em> if p·a·x′ = p·a′·x for some pointed p, and x, x′
 pointed, then q(a,x) = q(pa, px) = q(pa x′, px x′) = q(pa′ x, px′ x) =
-q(pa′, px′) = q(a′, x′) — the fresh rule four times. This is exactly the
+q(pa′, px′) = q(a′, x′) — the fresh rule four times. This is the
 localisation relation, so q factors through R[P⁻¹]: q(a, x) = g(a/x).
 <strong>[Lean]</strong> for R = ℕ.</li>
 <li><em>(product)</em> for pointed b, c: q(ac, bd) = q(ac, bc)·q(bc, bd)
