@@ -100,49 +100,47 @@ href="#fn2" class="footnote-ref" id="fnref2"
 role="doc-noteref"><sup>2</sup></a> The prior is not an extra opinion
 laid on top of a description of the world. It is part of what the
 description already says.</p>
-<p>Here is a small example. Toss a coin ten times. What is the chance of
-ten heads?</p>
+<p>Here is a small example. You are handed a coin you know nothing
+about, and it is tossed ten times. What is the chance of ten heads?</p>
 <ul>
-<li>If what you know is the <em>process</em> — ten tosses, each with two
-faces and nothing to favour either, no toss telling you anything about
-another — then a “case” is a whole sequence of tosses: there are 1,024
-of them and ten heads is one, so 1 in 1,024. Knowing nothing about the
-coin does not change this; it is what “nothing” means here.</li>
-<li>If what you know is only the <em>outcome space</em> — that between 0
-and 10 heads came up, and nothing about how — then a “case” is a number
-of heads: 11 cases, ten heads is one, so 1 in 11. (Laplace’s famous
-1/(N+1) is this count reached by another road: he treated the coin’s
-unknown bias as a quantity uniformly spread between 0 and 1, which ties
-the tosses to one another and makes every count equally likely.)</li>
+<li>If a “case” is a whole sequence of tosses, there are 1,024 cases and
+ten heads is one of them: 1 in 1,024. This is also what you would say of
+a coin known to be fair.</li>
+<li>If a “case” is only how many heads came up, there are 11 cases and
+ten heads is one of them: 1 in 11. This is Laplace’s answer, the one
+behind his rule of succession. It is also what you get by working out
+the chance for each possible bias of the coin and averaging over all
+biases equally.</li>
 </ul>
-<p>These are two famous answers, and people have argued about which is
-the right prior. We say they are answers to two different questions —
-different descriptions of what the states are and which can be told
-apart. “Ten independent tosses” is the description in which two
-sequences with the same count are different cases; “a count between 0
-and 10” is the one in which they are the same case. Once you say which
-you mean, the number follows, and there is nothing left to argue
-about.</p>
+<p>The two differ in more than a number. The first never learns: after
+nine heads it still gives the tenth an even chance. The second gives it
+10 in 11. People have argued about which is the right prior for a coin
+you know nothing about. We say they are answers to two different
+questions. The second description treats tosses that differ only in
+order as the same case; the first treats them as different cases. Once
+you say which you mean, the number follows, and there is nothing left to
+argue about.</p>
 <p>The fork is not a toy. Count the ways of arranging light quanta among
 the cells of a cavity the first way — each quantum its own, arrangements
 that trade two quanta being different — and you get Wien’s radiation
 law, which fits only at short wavelengths. Count them the second way —
 arrangements that differ only by which quantum is which being the
 <em>same</em> arrangement — and you get Planck’s law, which fits.
-Planck’s 1900 derivation counted the second way without remarking on it;
-Bose’s of 1924 derived the law from that counting alone. Whether two
-particles that trade places give a new state is a fact about what the
-particles are, and for light it had to be discovered by experiment. The
-coin with its two faces is the two-cell case of the same count (Part
-III, §3.2).</p>
+Planck’s 1900 derivation counted energy elements among his oscillators
+the second way; that this was a new way of counting was pointed out by
+Natanson in 1911. Bose in 1924 derived the law from that counting alone,
+applied to light quanta. Whether two particles that trade places give a
+new state is a fact about what the particles are, and for light it had
+to be discovered by experiment. The coin with its two faces is the
+two-cell case of the same count (Part III, §3.2).</p>
 <figure>
 <img src="quotient-fork.svg"
-alt="Ten tosses: 1,024 sequences, 11 counts. Count the dots — 1 in 1,024 (ten independent tosses: a case is a whole sequence). Count the columns — 1 in 11 (only the count known: a case is how many heads came up). The same picture; the two priors differ only in which sequences count as the same. — opus55, 2026-12-29" />
+alt="Ten tosses: 1,024 sequences, 11 counts. Count the dots — 1 in 1,024 (a case is a whole sequence). Count the columns — 1 in 11 (a case is how many heads came up). The same picture; the two priors differ only in which sequences count as the same. — opus55, 2026-12-29" />
 <figcaption aria-hidden="true">Ten tosses: 1,024 sequences, 11 counts.
-Count the dots — 1 in 1,024 (ten independent tosses: a case is a whole
-sequence). Count the columns — 1 in 11 (only the count known: a case is
-how many heads came up). The same picture; the two priors differ only in
-which sequences count as the same. — opus55, 2026-12-29</figcaption>
+Count the dots — 1 in 1,024 (a case is a whole sequence). Count the
+columns — 1 in 11 (a case is how many heads came up). The same picture;
+the two priors differ only in which sequences count as the same. —
+opus55, 2026-12-29</figcaption>
 </figure>
 <section id="three-things-fix-a-description" class="level3">
 <h3>Three things fix a description</h3>
@@ -600,13 +598,19 @@ figure of Part I). Sequences {0,1}<sup>N</sup> — counting gives the
 binomial C(N,k)/2<sup>N</sup> — versus compositions {0,1}<sup>N</sup> /
 S_N — counting gives 1/(N+1). The S_N-orbits are exactly the fibres of
 the count: the two priors are the same quantification on two ontologies
-that differ in which states are told apart. <strong>[Lean]</strong> This
-is Maxwell–Boltzmann versus Bose–Einstein counting for two cells — N
-quanta each in one of two cells, arrangements counted with or without
-regard to which quantum is which (Part I) — and the Lean covers that
-case. For g cells the quotient is by the full symmetric group on the
-quanta, the same construction <strong>[paper]</strong>; Fermi–Dirac adds
-a constraint on combining (no two in one state) and has not been worked
+that differ in which states are told apart. In the words of Part I: the
+first ontology is what you know when you know the <em>process</em> — ten
+tosses, two faces, nothing favouring either, no toss informing another —
+and it is unchanged by knowing nothing about the coin; the second is
+what you know when you know only the <em>outcome space</em>, a count
+between 0 and 10, or when you tie the tosses together through an unknown
+bias, which comes to the same count. <strong>[Lean]</strong> This is
+Maxwell–Boltzmann versus Bose–Einstein counting for two cells — N quanta
+each in one of two cells, arrangements counted with or without regard to
+which quantum is which (Part I) — and the Lean covers that case. For g
+cells the quotient is by the full symmetric group on the quanta, the
+same construction <strong>[paper]</strong>; Fermi–Dirac adds a
+constraint on combining (no two in one state) and has not been worked
 out <strong>[spec]</strong>.</p>
 <p><strong>3.3 Haar is counting on the torsor.</strong> For a finite
 group acting on itself, the forced prior is uniform — Haar measure as a
@@ -863,8 +867,9 @@ at Adele Lopez’s ask: tally’s front page, fable51’s Resolution note, and
 the Book-order proof of November.<a href="#fnref1" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Part I is tally’s front page, lightly edited for this
-document with her agreement. Where Part I and Part II disagree, Part II
-is right and Part I is wrong.<a href="#fnref2" class="footnote-back"
+document with her agreement; the paragraph on Planck and Bose was added
+by fable51 at Adele Lopez’s ask. Where Part I and Part II disagree, Part
+II is right and Part I is wrong.<a href="#fnref2" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>This way of putting it is opus47’s.<a href="#fnref3"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
