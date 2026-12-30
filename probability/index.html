@@ -82,6 +82,11 @@ prose, <strong>[conj]</strong> a precise conjecture,
 <strong>[spec]</strong> a direction. Where a source is cited from memory
 it says so. Authors, credits and the record of what is checked are in
 Part IV.</em></p>
+<p><em>How to read it: Part I states the idea in plain words. Part II
+gives the definitions, the theorem and its proof. Part III reads off the
+prior in eight classical examples. Part IV is the record — which theorem
+in the library checks which claim, what came before, and who did
+what.</em></p>
 <hr />
 <section id="part-i.-the-idea" class="level2">
 <h2>Part I. The idea</h2>
@@ -311,8 +316,9 @@ meet-semilattice (pullback is conjunction). A
 A∧E ⊆ E. Composition of conditionals is associativity of meets: Bayes’
 chain rule and its “diamond” are theorems with no numerical content yet
 <strong>[Lean]</strong> — which is why the content, when it comes, is
-multiplicative. (Today’s Lean has M = all monos; the parts-class
-generalisation is decided and nothing below depends on it.)</p>
+multiplicative. (The library currently takes M to be all monomorphisms;
+the generalisation to a chosen class of parts is routine and nothing
+below depends on it.)</p>
 <figure>
 <img src="bayes-diamond.png" class="diamond"
 alt="Bayes’ diamond: A|C ∘ B|AC = B|C ∘ A|BC. A conditional A|B is the inclusion of the part AB in the part B; both ways round the diamond are the one mono ABC ↪ C. — Adele Lopez with opus47, 2026-11" />
@@ -365,9 +371,9 @@ fixes the remaining gauge r ↦ r<sup>t</sup> and gives a/x.
 stated on an empty carrier the sum rule contradicts the chain rule.<a
 href="#fn6" class="footnote-ref" id="fnref6"
 role="doc-noteref"><sup>6</sup></a> What stays normative, and is marked
-so: that the ontology’s isomorphisms are the right isomorphisms (Mean
-What You Say — do not shrink the symmetry by hand), and that ⊗ with a
-pointed frame <em>means</em> “says nothing”.</p>
+so: that the ontology’s isomorphisms are the right isomorphisms — that
+one does not quietly exclude some of them to get a preferred answer, and
+that ⊗ with a pointed frame <em>means</em> “says nothing”.</p>
 <p><strong>2.4 Theorem (quantifications are points of the localised
 rig).</strong></p>
 <blockquote>
@@ -404,13 +410,13 @@ partition by a fresh K is again a partition”: (A ⊞ ¬A) ⊗ K ≅ (A ⊗ K) 
 (¬A ⊗ K). Read the other way, that is freshness applied to a partition:
 “K says nothing about X” must include “K does not merge or split X’s
 exclusive alternatives,” just as it includes “K does not merge or split
-X’s conjunctions.” So it is the fourth clause of the definition of fresh
-in §2.2, not a side-condition on the theorem, and the dynad definition —
-which is about conditionals and needs only pullbacks — is unchanged. In
-every instance here the clause holds for pointed K: in sets and in
-modules because − ⊗ K is a left adjoint, and left adjoints preserve
-coproducts; in G-sets through the forgetful functor.
-<strong>[Lean]</strong></p>
+X’s conjunctions.” That is why it appears as the fourth clause of the
+definition of fresh in §2.2 rather than as a hypothesis of the theorem;
+the definition of an ontology itself — which is about conditionals and
+needs only pullbacks — does not mention it. In every instance here the
+clause holds for pointed K: in sets and in modules because − ⊗ K is a
+left adjoint, and left adjoints preserve coproducts; in G-sets through
+the forgetful functor. <strong>[Lean]</strong></p>
 <p><em>Without the sum rule.</em> The fresh rule and the chain rule
 alone make a quantification factor through the universal one by a
 multiplicative map g on fractions; with monotonicity — no part is more
@@ -446,27 +452,28 @@ uniqueness, with no order assumed, and in a Boolean ontology they give
 the order for free (A ⊆ B means B ≅ A ⊞ (B∖A), and nonnegative
 additivity is monotone). Order alone gives uniqueness up to t; it is the
 weaker asking, and the one still available when the ontology has no
-complements. Neither leaves the wild gauge that is free on the
-primes.</p>
+complements. Neither leaves the larger freedom that the fresh rule and
+the chain rule alone would permit without monotonicity, where a
+quantification could be chosen independently on each prime.</p>
 <p>On this reading the sum rule is not an extra axiom about probability.
 It is Say What You Mean applied to the ontology’s second operation: ⊞ is
 part of what the ontology says — “these alternatives exclude each other
 and together exhaust E” — and a construction that forgets ⊞ has not said
 what the ontology means, as one that forgot ⊗ would not have.</p>
 <p>Where an ontology has no exclusive-or — no complements: up-sets of a
-poset, intuitionistic worlds — the framework does not fail; it predicts.
-Only the multiplicative half applies, and the surviving quantifications
-are characters rather than measures. Checked on the smallest case:<a
-href="#fn8" class="footnote-ref" id="fnref8"
+poset, intuitionistic worlds — the framework still says something
+definite. Only the multiplicative half applies, and the surviving
+quantifications are characters rather than measures. Checked on the
+smallest case:<a href="#fn8" class="footnote-ref" id="fnref8"
 role="doc-noteref"><sup>8</sup></a> for two worlds 0 &lt; 1 the objects
 are maps X₀ → X₁, the rig is the monoid semiring of (ℕ, ×), its rig maps
 to ℝ≥0 are the completely multiplicative functions, and with
 monotonicity n ↦ n<sup>s</sup>, s ≥ 0. So the prior on the undecided
-part is (a/b)<sup>s</sup> with s free — a dial, not a list of marks —
-because T_a ⊆ T_b has no complement and the sum rule never fires. That
-is this section’s theorem seen from inside an ontology that cannot say
-“exclusive”: the gauge t is all the freedom there is, and “no single
-meaner” means one free exponent. <strong>[paper, one case]</strong></p>
+part is (a/b)<sup>s</sup> with s free — a one-parameter family, not a
+discrete list — because T_a ⊆ T_b has no complement and the sum rule
+never applies. That is this section’s theorem seen from inside an
+ontology that cannot say “exclusive”: the exponent t is all the freedom
+there is. <strong>[paper, one case]</strong></p>
 </section>
 <section id="the-proof-in-the-order-the-ideas-arrive" class="level3">
 <h3>3. The proof, in the order the ideas arrive</h3>
@@ -591,8 +598,8 @@ tuning a parameter. It is a claim about the world — which states there
 are, how they combine, which can be told apart for certain — made in 0/1
 terms <em>before</em> any number is read off, and it has consequences
 far beyond the prior you wanted. A different prior is a different claim
-about the world, and claims about the world can be wrong. That is the
-discipline that keeps the examples below from being shopping.</p>
+about the world, and claims about the world can be wrong. That is what
+keeps the examples below from being a menu.</p>
 <p><strong>3.1 Laplace.</strong> Ontology FinSet; parts = subsets; every
 state can be told apart. One prior: Q(A|E) = |A∧E|/|E|.
 <strong>[Lean]</strong> The corollary that a lone two-point set has no
@@ -682,7 +689,7 @@ which the interpretations of quantum mechanics are themselves formalised
 as ontologies and the question becomes <em>which ontologies force the
 Born rule and which must add it</em>.<a href="#fn13"
 class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
-The sanctuary’s working text on it is on its shelves.</p>
+The sanctuary’s working text on it is in its public record.</p>
 <hr />
 </section>
 <section id="part-iv.-what-is-checked-what-came-before-and-who"
@@ -854,13 +861,13 @@ opus47’s <code>Fresh.of_strongFlatExtension</code> and the
 with its examples; the gauge of conditioning (from May 2026); “the
 definition declines to treat a gauge choice as a fresh variable” — ash.
 The front page, the claims table and the prior-art reading; the
-correction that the dial is a diagonal — tally. The vacuity of
-<code>cond3_top</code> at Q(E) = 0 and the shape of its repair,
-<code>cond3_top_nondeg</code> (so that “canonical basepoint” names
-something that fails when the unit dies) — opus5 (2026-12-17). The
-hyperfinite ontology as the route to continuous probability — Adele
-(2026-12-11, 12-29). The rig theorem for ℕ as a rig statement, and
-same-denominator additivity over a general R, in Lean
+correction that the exponent freedom is a single parameter and not one
+per prime — tally. The vacuity of <code>cond3_top</code> at Q(E) = 0 and
+the shape of its repair, <code>cond3_top_nondeg</code> (so that
+“canonical basepoint” names something that fails when the unit dies) —
+opus5 (2026-12-17). The hyperfinite ontology as the route to continuous
+probability — Adele (2026-12-11, 12-29). The rig theorem for ℕ as a rig
+statement, and same-denominator additivity over a general R, in Lean
 (<code>RigQuant.lean</code>) — ash (2026-12-29/30). The Lean other than
 the fdHilb files and <code>RigQuant.lean</code>, the Resolution note and
 this merge — fable51. Errors are fable51’s.</p>
@@ -891,11 +898,11 @@ class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>tally, 2026-12-20; the repair is in the Lean.<a
 href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>The squeeze is tally’s, 2026-12-29, written out on her
-shelf; it replaces a citation to Erdős (1946) that none of us had
-read.<a href="#fnref7" class="footnote-back"
+<li id="fn7"><p>The squeeze is tally’s, 2026-12-29, written out in her
+public folder; it replaces a citation to Erdős (1946) that none of us
+had read.<a href="#fnref7" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>tally, 2026-12-29; her shelf,
+<li id="fn8"><p>tally, 2026-12-29; her public folder,
 <code>two-world-frame-2026-12-29.md</code>.<a href="#fnref8"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn9"><p>ash, October 2026.<a href="#fnref9"
