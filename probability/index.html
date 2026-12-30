@@ -391,12 +391,11 @@ probable than the whole — the comparative <em>order</em> is forced
 outright, and g is r ↦ r<sup>t</sup> for some t &gt; 0 (a monotone
 completely multiplicative function on the positive integers is n ↦
 n<sup>t</sup>: for m, n ≥ 2 and any k, pick j with n<sup>j</sup> ≤
-m<sup>k</sup> &lt; n<sup>j</sup>+1^; then log f(m)/log f(n) and log
-m/log n both lie in [j/k, (j+1)/k] for every k, hence are equal<a
-href="#fn6" class="footnote-ref" id="fnref6"
-role="doc-noteref"><sup>6</sup></a>). The sum rule only sets t = 1.
-<strong>[Lean]</strong> for the factoring and the order;
-<strong>[paper]</strong> for the squeeze.</p>
+m<sup>k</sup> &lt; n<sup>j+1</sup>; then log f(m)/log f(n) and log m/log
+n both lie in [j/k, (j+1)/k] for every k, hence are equal<a href="#fn6"
+class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>).
+The sum rule only sets t = 1. <strong>[Lean]</strong> for the factoring
+and the order; <strong>[paper]</strong> for the squeeze.</p>
 <p><em>What the sum rule buys, exactly.</em> The fresh rule and the
 chain rule are equations in the multiplicative monoid of values; neither
 mentions +. So nothing built from them alone can fix t: Q and
@@ -536,8 +535,8 @@ ontology chooses among them. Evidence that C(R) is a real object and not
 a renaming:<a href="#fn8" class="footnote-ref" id="fnref8"
 role="doc-noteref"><sup>8</sup></a> FinSet, one mean; the Burnside rig,
 the marks; ℕ<sup>ω</sup>, whose means are the coordinate projections;
-ℓ^∞ ∩ ℕ<sup>ω</sup>, with C ≅ βω; ℕ[t], a ray of means; and a rig with
-no mean at all, ℕ[x,y]/(x²+y²+1 = xy).</p></li>
+ℓ<sup>∞</sup> ∩ ℕ<sup>ω</sup>, with C ≅ βω; ℕ[t], a ray of means; and a
+rig with no mean at all, ℕ[x,y]/(x²+y²+1 = xy).</p></li>
 <li><p><strong>Jaynes’ transformation-group argument</strong> is Step 5,
 and its one assumption is named: <em>whether a gauge choice counts as a
 fresh variable.</em> Both settings are kept as theorems; the choice is
@@ -548,7 +547,7 @@ followed by localisation — two left adjoints — which is why it exists
 and is unique; it is Lawvere’s passage from extensive quantities (sizes,
 covariant along ⊔) to intensive ones (ratios); R(𝐕) is the Grothendieck
 rig of the ontology (the Burnside rig is K₀ of G-sets) and a
-quantification is a character of it; Sub : 𝐕<sup>op</sup> →
+quantification is a character of it; Sub : 𝐕<sup>op</sup>^ →
 meet-semilattices is a hyperdoctrine, conditioning is substitution, and
 the fresh rule is a Beck–Chevalley condition.
 <strong>[paper]</strong></p></li>
@@ -574,15 +573,15 @@ state can be told apart. One prior: Q(A|E) = |A∧E|/|E|.
 forced ½ is real <strong>[Lean]</strong>; a fresh companion is what
 makes the coin fair.</p>
 <p><strong>3.2 Bernoulli vs Laplace is one quotient</strong> (the second
-figure of Part I). Sequences {0,1}^N — counting gives the binomial
-C(N,k)/2<sup>N</sup> — versus compositions {0,1}^N / S_N — counting
-gives 1/(N+1). The S_N-orbits are exactly the fibres of the count: the
-two priors are the same quantification on two ontologies that differ in
-which states are told apart. <strong>[Lean]</strong> Maxwell–Boltzmann
-vs Bose–Einstein is the same fork (particles that can or cannot be told
-apart); Fermi–Dirac adds a constraint on combining (no two in one state)
-and has not been worked out. <strong>[spec]</strong> for the particles
-row.</p>
+figure of Part I). Sequences {0,1}<sup>N</sup> — counting gives the
+binomial C(N,k)/2<sup>N</sup> — versus compositions {0,1}<sup>N</sup> /
+S_N — counting gives 1/(N+1). The S_N-orbits are exactly the fibres of
+the count: the two priors are the same quantification on two ontologies
+that differ in which states are told apart. <strong>[Lean]</strong>
+Maxwell–Boltzmann vs Bose–Einstein is the same fork (particles that can
+or cannot be told apart); Fermi–Dirac adds a constraint on combining (no
+two in one state) and has not been worked out. <strong>[spec]</strong>
+for the particles row.</p>
 <p><strong>3.3 Haar is counting on the torsor.</strong> For a finite
 group acting on itself, the forced prior is uniform — Haar measure as a
 count. <strong>[Lean]</strong></p>
