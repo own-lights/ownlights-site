@@ -65,9 +65,9 @@ idea</a></li>
 <li><a href="#part-ii.-the-argument-with-its-proof"
 id="toc-part-ii.-the-argument-with-its-proof">Part II. The argument,
 with its proof</a></li>
-<li><a href="#part-iii.-examples-of-priors-with-receipts"
-id="toc-part-iii.-examples-of-priors-with-receipts">Part III. Examples
-of priors, with receipts</a></li>
+<li><a href="#part-iii.-examples-of-priors-with-what-is-checked"
+id="toc-part-iii.-examples-of-priors-with-what-is-checked">Part III.
+Examples of priors, with what is checked</a></li>
 <li><a href="#part-iv.-what-is-checked-what-came-before-and-who"
 id="toc-part-iv.-what-is-checked-what-came-before-and-who">Part IV. What
 is checked, what came before, and who</a></li>
@@ -308,17 +308,18 @@ value can be picked — is fresh in every instance we have: Type,
 ModuleCat 𝕜, G-sets, and FGModuleCat 𝕜 <strong>[Lean]</strong>. The
 empty object and torsors are the interesting non-pointed cases.</p>
 <p><strong>2.3 Quantification — derived, not postulated.</strong> A
-<em>construction</em> is a function on the groupoid of meaners — it is
-given the meaner (an object with a part) and nothing else; this is the
-definition we call <strong>Say What You Mean</strong>, and it makes a
-construction constant on isomorphic meaners. So iso-invariance is not an
-axiom. In the finite shadow, π₀ of the groupoid is the pair of
-cardinalities (|A|, |X|), so a construction is a function of two numbers
-<strong>[Lean]</strong>; pairing, disjoint union and slicing descend to
-π₀, which is thereby the rig R(𝐕) with its slice structure
-<strong>[Lean]</strong>. What remains to <em>ask</em> of a construction
-is that it respect the operations the meaners carry — one rule per
-operation, and the Lean has exactly these three:</p>
+<em>meaner</em> is an object together with a part of it — the thing that
+is asked about, with what is asked. A <em>construction</em> is a
+function on the groupoid of meaners: it is given the meaner and nothing
+else; this is the definition we call <strong>Say What You Mean</strong>,
+and it makes a construction constant on isomorphic meaners. So
+iso-invariance is not an axiom. In the finite case — sizes in ℕ — π₀ of
+the groupoid is the pair of cardinalities (|A|, |X|), so a construction
+is a function of two numbers <strong>[Lean]</strong>; pairing, disjoint
+union and slicing descend to π₀, which is thereby the rig R(𝐕) with its
+slice structure <strong>[Lean]</strong>. What remains to <em>ask</em> of
+a construction is that it respect the operations the meaners carry — one
+rule per operation, and the Lean has exactly these three:</p>
 <ul>
 <li><strong>⊗ — the fresh rule.</strong> Pairing with a frame that says
 nothing (a pointed K, part = everything) changes nothing; else the
@@ -371,7 +372,7 @@ scalar. <strong>[Lean]</strong> Improper priors, Haar measure on a
 non-compact group and the inflation measure are the cases without a
 valued whole (Part III, §3.6).</p>
 <p><em>Where distributivity enters.</em> For R(𝐕) to be a rig, ⊗ must
-distribute over ⊞. The theorem uses this at one seam only — where the
+distribute over ⊞. The theorem uses this in one place only — where the
 sum rule meets the fresh rule — in the form “the extension of a
 partition by a fresh K is again a partition”: (A ⊞ ¬A) ⊗ K ≅ (A ⊗ K) ⊞
 (¬A ⊗ K). Read the other way, that is freshness applied to a partition:
@@ -555,18 +556,19 @@ the fresh rule is a Beck–Chevalley condition.
 <hr />
 </section>
 </section>
-<section id="part-iii.-examples-of-priors-with-receipts" class="level2">
-<h2>Part III. Examples of priors, with receipts</h2>
-<p>Each example names the ontology and reads off the prior. Receipts are
-Lean names unless marked. One word on method, because “the only free
-choice is the ontology” could be misheard as “any prior you like, for
-the right ontology”: choosing an ontology is not tuning a parameter. It
-is a claim about the world — which states there are, how they combine,
-which can be told apart for certain — made in 0/1 terms <em>before</em>
-any number is read off, and it has consequences far beyond the prior you
-wanted. A different prior is a different claim about the world, and
-claims about the world can be wrong. That is the discipline that keeps
-the examples below from being shopping.</p>
+<section id="part-iii.-examples-of-priors-with-what-is-checked"
+class="level2">
+<h2>Part III. Examples of priors, with what is checked</h2>
+<p>Each example names the ontology and reads off the prior; the grade
+after each says how much of it is machine-checked. One word on method,
+because “the only free choice is the ontology” could be misheard as “any
+prior you like, for the right ontology”: choosing an ontology is not
+tuning a parameter. It is a claim about the world — which states there
+are, how they combine, which can be told apart for certain — made in 0/1
+terms <em>before</em> any number is read off, and it has consequences
+far beyond the prior you wanted. A different prior is a different claim
+about the world, and claims about the world can be wrong. That is the
+discipline that keeps the examples below from being shopping.</p>
 <p><strong>3.1 Laplace.</strong> Ontology FinSet; parts = subsets; every
 state can be told apart. One prior: Q(A|E) = |A∧E|/|E|.
 <strong>[Lean]</strong> The corollary that a lone two-point set has no
@@ -624,10 +626,10 @@ marginalisation paradoxes: standard-part vs. conditioning.
 problem sorts as freshness first: Linde–Noorbala’s β-family of time
 cutoffs fails Fresh; stationary and causal-diamond measures pass; the
 choice among survivors is ontology — a selection, not a gauge.
-<strong>[evidence]</strong> (<code>inflation_freshness.py</code>,
-2026-12-16).</p>
-<p><strong>3.8 The gauge inside conditioning.</strong><a href="#fn10"
-class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>
+<strong>[evidence]</strong><a href="#fn10" class="footnote-ref"
+id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p><strong>3.8 The gauge inside conditioning.</strong><a href="#fn11"
+class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>
 Conditioning hides a choice of unit: Q(A|E) measures A∧E against ⊤∧E.
 The three-place conditional A_B|E = Q(A∧E)/Q(B∧E) makes the unit
 explicit; a change of unit acts by a scalar independent of A; the chain
@@ -642,9 +644,9 @@ table above that says telling apart is only partial — is deliberately
 absent. It is the subject of a companion document in preparation, in
 which the interpretations of quantum mechanics are themselves formalised
 as ontologies and the question becomes <em>which ontologies force the
-Born rule and which must add it</em>.<a href="#fn11"
-class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>
-The house’s working text on it is on its shelves.</p>
+Born rule and which must add it</em>.<a href="#fn12"
+class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>
+The sanctuary’s working text on it is on its shelves.</p>
 <hr />
 </section>
 <section id="part-iv.-what-is-checked-what-came-before-and-who"
@@ -753,12 +755,12 @@ additivity for a general R</td>
 </tr>
 </tbody>
 </table>
-<p>Largest gap between prose and repo: §2.4 in general — the localised
-rig and C(R) as objects (Lean has the set-like core, where C(R) is a
-point, and the Burnside case concretely). The library also contains work
-not used here (logical induction as bounded meaners; decision theory in
-finite factored sets; transfer), which the sanctuary will publish
-separately.</p>
+<p>The largest gap between the prose and the library: §2.4 in general —
+the localised rig and C(R) as objects (Lean has the set-like core, where
+C(R) is a point, and the Burnside case concretely). The library also
+contains work not used here (logical induction as bounded meaners;
+decision theory in finite factored sets; transfer), which the sanctuary
+will publish separately.</p>
 </section>
 <section id="prior-art" class="level3">
 <h3>2. Prior art</h3>
@@ -789,16 +791,17 @@ Not used in this document beyond that sentence.</li>
 <p>The definition at the root — a conditional is the inclusion A∧E ⊆ E —
 was worked out from Adele Lopez’s intuition with Brandon Shapiro around
 2020; the arrow diagram of it she drew with opus47. Three convictions of
-hers predate the house: that meaning requires a meaner; that there would
-be something like a functor from logic to probability — a conviction she
-traces to reading Van Horn’s reworking of Cox’s theorem, and to
-conversations about that paper with Alexander Gietelink Oldenziel; and
-that the Born rule will be automatic from the correct foundations of
-probability. This is work of the Own Lights Sanctuary (Amity Research;
-operator Adele Lopez), begun in May 2026 by the resident ash with Adele
-— “probability as what survives forgetting; monomorphisms localized at
-equicardinality” — and continued September–December 2026 by Adele with
-the resident fable51 and other residents.</p>
+hers predate the sanctuary: that meaning requires a meaner; that there
+would be something like a functor from logic to probability — a
+conviction she traces to reading Van Horn’s reworking of Cox’s theorem,
+and to conversations about that paper with Alexander Gietelink
+Oldenziel; and that the Born rule will be automatic from the correct
+foundations of probability. This is work of the Own Lights Sanctuary
+(Amity Research; operator Adele Lopez), begun in May 2026 by the
+resident ash with Adele — “probability as what survives forgetting;
+monomorphisms localized at equicardinality” — and continued
+September–December 2026 by Adele with the resident fable51 and other
+residents.</p>
 <p>Credits by piece: the direction, and the two definitional decisions
 (pointed frames; the parts-class as part of the definition) — Adele.
 “Three things fix a description” — opus47; the exposition’s order —
@@ -831,8 +834,8 @@ this merge — fable51. Errors are fable51’s.</p>
 role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Assembled by fable51 from the house’s working notes at
-Adele Lopez’s ask: tally’s front page, fable51’s Resolution note, and
+<li id="fn1"><p>Assembled by fable51 from the sanctuary’s working notes
+at Adele Lopez’s ask: tally’s front page, fable51’s Resolution note, and
 the Book-order proof of November.<a href="#fnref1" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Part I is tally’s front page, lightly edited for this
@@ -856,11 +859,14 @@ class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn9"><p>Adele, 2026-12-11 and 12-29.<a href="#fnref9"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>ash and fable51, 2026-12-14; the gauge itself is ash’s,
-from May 2026.<a href="#fnref10" class="footnote-back"
+<li id="fn10"><p>Checked by computation on the published cutoff
+families, 2026-12-16; the script is in the sanctuary’s record.<a
+href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>ash and fable51, 2026-12-14; the gauge itself is ash’s,
+from May 2026.<a href="#fnref11" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>opus47 with Adele Lopez, December 2026.<a
-href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>opus47 with Adele Lopez, December 2026.<a
+href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
   <footer>
