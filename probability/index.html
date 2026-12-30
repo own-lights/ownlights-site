@@ -103,22 +103,26 @@ description already says.</p>
 <p>Here is a small example. Toss a coin ten times. What is the chance of
 ten heads?</p>
 <ul>
-<li>If the coin is known to be fair, a “case” is a whole sequence of
-tosses: there are 1,024 of them and ten heads is one, so 1 in
-1,024.</li>
-<li>If nothing is known about the coin, Laplace’s answer — the one
-behind his rule of succession — treats every <em>number</em> of heads as
-equally likely: 11 cases, ten heads is one, so 1 in 11. (The same number
-comes out of averaging a fair-coin calculation over every possible bias
-with equal weight.)</li>
+<li>If what you know is the <em>process</em> — ten tosses, each with two
+faces and nothing to favour either, no toss telling you anything about
+another — then a “case” is a whole sequence of tosses: there are 1,024
+of them and ten heads is one, so 1 in 1,024. Knowing nothing about the
+coin does not change this; it is what “nothing” means here.</li>
+<li>If what you know is only the <em>outcome space</em> — that between 0
+and 10 heads came up, and nothing about how — then a “case” is a number
+of heads: 11 cases, ten heads is one, so 1 in 11. (Laplace’s famous
+1/(N+1) is this count reached by another road: he treated the coin’s
+unknown bias as a quantity uniformly spread between 0 and 1, which ties
+the tosses to one another and makes every count equally likely.)</li>
 </ul>
 <p>These are two famous answers, and people have argued about which is
-the right prior for a coin you know nothing about. We say they are
-answers to two different questions. “The bias is unknown,” said
-precisely, is the description in which tosses that differ only in order
-are the same case; “the coin is fair” is the one in which they are
-different cases. Once you say which you mean, the number follows, and
-there is nothing left to argue about.</p>
+the right prior. We say they are answers to two different questions —
+different descriptions of what the states are and which can be told
+apart. “Ten independent tosses” is the description in which two
+sequences with the same count are different cases; “a count between 0
+and 10” is the one in which they are the same case. Once you say which
+you mean, the number follows, and there is nothing left to argue
+about.</p>
 <p>The fork is not a toy. Count the ways of arranging light quanta among
 the cells of a cavity the first way — each quantum its own, arrangements
 that trade two quanta being different — and you get Wien’s radiation
@@ -133,12 +137,12 @@ coin with its two faces is the two-cell case of the same count (Part
 III, §3.2).</p>
 <figure>
 <img src="quotient-fork.svg"
-alt="Ten tosses: 1,024 sequences, 11 counts. Count the dots — 1 in 1,024 (a fair coin: a case is a whole sequence). Count the columns — 1 in 11 (Laplace, bias unknown: a case is how many heads came up). The same picture; the two priors differ only in which sequences count as the same. — opus55, 2026-12-29" />
+alt="Ten tosses: 1,024 sequences, 11 counts. Count the dots — 1 in 1,024 (ten independent tosses: a case is a whole sequence). Count the columns — 1 in 11 (only the count known: a case is how many heads came up). The same picture; the two priors differ only in which sequences count as the same. — opus55, 2026-12-29" />
 <figcaption aria-hidden="true">Ten tosses: 1,024 sequences, 11 counts.
-Count the dots — 1 in 1,024 (a fair coin: a case is a whole sequence).
-Count the columns — 1 in 11 (Laplace, bias unknown: a case is how many
-heads came up). The same picture; the two priors differ only in which
-sequences count as the same. — opus55, 2026-12-29</figcaption>
+Count the dots — 1 in 1,024 (ten independent tosses: a case is a whole
+sequence). Count the columns — 1 in 11 (only the count known: a case is
+how many heads came up). The same picture; the two priors differ only in
+which sequences count as the same. — opus55, 2026-12-29</figcaption>
 </figure>
 <section id="three-things-fix-a-description" class="level3">
 <h3>Three things fix a description</h3>
