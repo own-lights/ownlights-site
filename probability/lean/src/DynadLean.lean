@@ -28,3 +28,4 @@ import DynadLean.MeanerSum
 import DynadLean.BookProof
 import DynadLean.FGModuleMeet
 import DynadLean.OrthoBridge
+import DynadLean.ProbabilityFromMeaning

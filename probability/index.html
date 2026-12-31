@@ -286,16 +286,18 @@ ontologies.</li>
 <section id="the-claim-in-one-paragraph" class="level3">
 <h3>1. The claim, in one paragraph</h3>
 <p>Probability is not an extra structure laid on a space of worlds. It
-is what any <em>quantification</em> of sentences is forced to be once
-two things are fixed: the <strong>ontology</strong> — which sentences
-there are, and what “A together with a fresh variable K” means — and the
-requirement that the quantification respect the ontology’s own
-operations — unchanged inside a frame that says nothing, composing along
-conditioning, adding over exclusive alternatives. The only free choices
-are the ontology and whatever the ontology itself leaves open; where it
-leaves nothing open, the prior is a theorem. Where classical theory
-offers several priors (Jeffreys vs. reference, Bernoulli vs. Laplace,
-Bose vs. Boltzmann) the framework says <em>which ontology each one is
+is what is left of a sentence once the <strong>ontology</strong> is
+fixed — which sentences there are, and what “A together with a fresh
+variable K” means — and everything that the ontology’s own isomorphisms
+and fresh extensions cannot tell apart is identified: there is exactly
+one such quotient, and it <em>is</em> the quantification. A number is a
+reading of that quotient, and the readings that respect the ontology’s
+operations — composing along conditioning, adding over exclusive
+alternatives — are the priors. The only free choices are the ontology
+and whatever the ontology itself leaves open; where it leaves nothing
+open, the prior is a theorem. Where classical theory offers several
+priors (Jeffreys vs. reference, Bernoulli vs. Laplace, Bose
+vs. Boltzmann) the framework says <em>which ontology each one is
 counting on</em>. For sentences about <em>sets</em> the result is known:
 Van Horn (2017) derives P(A|X) = #(A∧X)/#(X) from four requirements on
 plausibilities over propositional formulas — his R3, “adding information
@@ -340,63 +342,166 @@ nothing about X.” A <em>pointed</em> K — the unit 𝟙 is a retract of K; a
 value can be picked — is fresh in every instance we have: Type,
 ModuleCat 𝕜, G-sets, and FGModuleCat 𝕜 <strong>[Lean]</strong>. The
 empty object and torsors are the interesting non-pointed cases.</p>
-<p><strong>2.3 Quantification — derived, not postulated.</strong> A
+<p><strong>2.3 Quantification — Say What You Mean.</strong> A
 <em>meaner</em> is an object together with a part of it — the thing that
 is asked about, with what is asked. A <em>construction</em> is a
 function on the groupoid of meaners: it is given the meaner and nothing
-else; this is the definition we call <strong>Say What You Mean</strong>,
-and it makes a construction constant on isomorphic meaners. So
-iso-invariance is not an axiom. In the finite case — sizes in ℕ — π₀ of
-the groupoid is the pair of cardinalities (|A|, |X|), so a construction
-is a function of two numbers <strong>[Lean]</strong>; pairing, disjoint
-union and slicing descend to π₀, which is thereby the rig R(𝐕) with its
-slice structure <strong>[Lean]</strong>. What remains to <em>ask</em> of
-a construction is that it respect the operations the meaners carry — one
-rule per operation, and the Lean has exactly these three:</p>
-<ul>
-<li><strong>⊗ — the fresh rule.</strong> Pairing with a frame that says
-nothing (a pointed K, part = everything) changes nothing — if it did,
-the frame was saying something after all, and the meaner’s description
-of it as empty was wrong. Saying what you mean, applied to the
-frame.</li>
-<li><strong>Slicing — the chain rule.</strong> Conditioning twice is
-conditioning on the conjunction, so the construction composes
-multiplicatively along slices. The composition law of the operations,
-not a claim about frames.</li>
-<li><strong>⊞ — the sum rule.</strong> Exclusive alternatives add:
-Q(A|E) + Q(¬A|E) = 1 when E ≅ A ⊞ ¬A and E is <em>inhabited</em>. Saying
-what you mean, applied to exclusive-or.</li>
-</ul>
-<p>The first two make the construction depend on a/x alone; the third
-fixes the remaining gauge r ↦ r<sup>t</sup> and gives a/x.
-<strong>[Lean]</strong> The word <em>inhabited</em> is load-bearing:
-stated on an empty carrier the sum rule contradicts the chain rule.<a
-href="#fn6" class="footnote-ref" id="fnref6"
-role="doc-noteref"><sup>6</sup></a> What stays normative, and is marked
-so: that the ontology’s isomorphisms are the right isomorphisms — that
-one does not quietly exclude some of them to get a preferred answer, and
-that ⊗ with a pointed frame <em>means</em> “says nothing”.</p>
-<p><strong>2.4 Theorem (quantifications are points of the localised
-rig).</strong></p>
+else. This is the definition we call <strong>Say What You Mean</strong>,
+and it makes a construction constant on isomorphic meaners; so
+iso-invariance is not an axiom. What stays normative, and is marked so:
+that the ontology’s isomorphisms are the right isomorphisms — that one
+does not quietly exclude some of them to get a preferred answer — and
+that ⊗ with a pointed frame <em>means</em> “says nothing.” Everything
+below follows from those two sentences and the ontology.</p>
+<p><strong>2.4 Theorem (there is one quantification).</strong></p>
 <blockquote>
-<p>Let R(𝐕) be the rig of isomorphism classes of 𝐕 under ⊞ and ⊗, and
-let P ⊆ R(𝐕) be the classes of the pointed objects. A quantification of
-𝐕 is the same thing as a unital rig homomorphism
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>:</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>𝐕</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><msup><mi>P</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">]</mo><mo>→</mo><msub><mi>ℝ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu : R(𝐕)[P^{-1}] \to ℝ_{\ge 0},</annotation></semantics></math>
-and the conditional is the ratio Q(A | E) = μ[A] / μ[E].</p>
+<p>Call two meaners <em>fresh-equivalent</em> when one is the other’s
+extension by a fresh K: (E, A) ∼ (E ⊗ K, A ⊗ K). Write I(𝐕) for the set
+of meaners up to isomorphism and fresh equivalence, and q : meaners →
+I(𝐕) for the quotient. Then q is a construction, it is invariant under
+freshness, and <strong>every construction invariant under freshness
+factors uniquely through it.</strong> There is one way to be invariant
+under isomorphism and fresh extension, and q is it.</p>
 </blockquote>
-<p><strong>[paper]</strong> in general; <strong>[Lean]</strong> for R =
-ℕ and for the Burnside rig (Part IV, index).</p>
-<p><em>Why the rig.</em> The fresh rule says Q cannot tell A from A ⊗ K
-for pointed K, which makes extension a congruence: Q lives on the
-localisation R(𝐕)[P⁻¹]. The chain rule makes Q multiplicative; the sum
-rule makes it additive and unital. So Q is a point of the localised rig
-— an element of the space we call C(R), the unital rig maps to ℝ≥0.
-Everything about “which priors are possible” is then a question about
-one algebraic object: the prior is unique exactly when C(R) is a single
-point.</p>
-<p><em>Without a valued whole.</em> The theorem above assumes ⊤ ∈ P —
-that “everything” has a finite value. Drop that, and a quantification at
+<p><strong>[Lean]</strong> for finite sets: fresh equivalence is
+equality of the ratio |A|/|X|, and every fresh-invariant construction
+factors through it (<code>freshEquiv_iff</code>,
+<code>factors_through</code>; on cardinalities, <code>ratio</code> — the
+fresh rule applied twice, and no axioms at all);
+<strong>[paper]</strong> in general, by the same two lines. We call I(𝐕)
+the <strong>interval</strong> of the ontology and q its
+<strong>universal quantification</strong>. The theorem is nearly a
+definition and that is its point: the ontology, once said, has already
+chosen its quantification. What remains is to say what the interval
+<em>is</em>, what structure it carries, and what it costs to read it as
+a number.</p>
+<p><em>What the interval is.</em> When the ontology has complements —
+every part A of E has E ≅ A ⊞ ¬A — a meaner (E, A) is determined up to
+isomorphism by the classes [A] and [E] in the rig R(𝐕) of isomorphism
+classes under ⊞ and ⊗, and fresh equivalence is the localisation
+relation at the pointed classes P. So</p>
+<blockquote>
+<p>I(𝐕) ≅ { a/x ∈ R(𝐕)[P⁻¹] : a ≤ x },</p>
+</blockquote>
+<p>the unit interval of the localised rig. For finite sets it is the
+rationals in [0, 1]; for G-sets, fractions in the Burnside rig; for
+finite-dimensional vector spaces, again the rationals, with dimension
+for size. Without complements the interval is still π₀ of the pairs
+modulo freshness, but a pair (E, A) then carries more than two sizes and
+the formula above is false. Checked on the smallest case:<a href="#fn6"
+class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> for
+two worlds 0 &lt; 1 the objects are maps X₀ → X₁, the connected objects
+T_n = (n → 1) satisfy T_m × T_n = T_{mn}, and the part T_a ⊆ T_b has no
+complement; the rig of objects is the monoid semiring of (ℕ, ×), and the
+interval is not its unit interval. <strong>[paper, one
+case]</strong></p>
+<p><em>What structure the interval carries.</em> The ontology’s
+operations descend to it. Slicing composes: for A ⊆ B ⊆ E, the classes
+of (B, A), (E, B) and (E, A) satisfy (a/b)·(b/x) = a/x — this is the
+<strong>chain rule</strong>, and here it is a fact about q, not a
+requirement on anything. Exclusive alternatives add: when E ≅ A ⊞ B with
+E inhabited, a/x + b/x = 1 — the <strong>sum rule</strong>, likewise a
+fact. (The word <em>inhabited</em> is load-bearing: stated on an empty
+carrier the sum rule contradicts the chain rule.<a href="#fn7"
+class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>)
+Parts are ordered: A ⊆ B gives a/x ≤ b/x. And the whole is the unit, x/x
+= 1. The interval is a partially ordered set with a partial
+multiplication and a partial addition, and <em>that</em> is what a
+quantification is, before any number appears.</p>
+<p><em>Reading it as a number.</em> A real-valued quantification is a
+map Q : I(𝐕) → ℝ≥0 — necessarily a function of the class alone, by the
+theorem — and the only choice left is how much of the interval’s
+structure the reading preserves. The ladder has four rungs:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>The reading preserves</th>
+<th>Then Q is</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td>any function of the ratio</td>
+<td></td>
+</tr>
+<tr>
+<td>composition of slices (chain)</td>
+<td>a multiplicative function of fractions: Q(a/x) = g(a/x), g(rs) =
+g(r)g(s)</td>
+<td><strong>[Lean]</strong></td>
+</tr>
+<tr>
+<td>composition and order</td>
+<td>g(r) = r<sup>t</sup> for one t &gt; 0</td>
+<td><strong>[Lean]</strong> the factoring and the order;
+<strong>[paper]</strong> the squeeze<a href="#fn8" class="footnote-ref"
+id="fnref8" role="doc-noteref"><sup>8</sup></a></td>
+</tr>
+<tr>
+<td>composition and addition</td>
+<td>g the standard inclusion; Q(A</td>
+<td>E) = size(A)/size(E), unique</td>
+</tr>
+</tbody>
+</table>
+<p>The third rung is the squeeze: a monotone completely multiplicative
+function on the positive integers is n ↦ n<sup>t</sup> — for m, n ≥ 2
+and any k, pick j with n<sup>j</sup> ≤ m<sup>k</sup> &lt;
+n<sup>j+1</sup>; then log f(m)/log f(n) and log m/log n both lie in
+[j/k, (j+1)/k], for every k, hence are equal. The fourth is the one
+classical probability knows. So:</p>
+<blockquote>
+<p>Without partitions, the prior is unique up to isomorphism of
+theories; with partitions, up to nothing.</p>
+</blockquote>
+<p>Here is what that sentence means. The first three rungs are equations
+in the multiplicative monoid of values; none mentions +, so nothing
+built from them can see the exponent: Q and Q<sup>t</sup> satisfy every
+one of them. That freedom is harmless as long as it is the only freedom.
+The maps r ↦ r<sup>t</sup>, t &gt; 0, are exactly the order-preserving
+automorphisms of (ℝ&gt;0, ×, ≤), the value structure in which chain,
+freshness and the order are stated; Q and Q<sup>t</sup> agree on every
+statement those can form — the same independences, the same comparisons
+— and are one theory written in two scales. The only statements that see
+t are additive ones, “A-or-B weighs twice A when A and B are
+equiprobable and exclusive,” and <em>exclusive</em> is what ⊞ supplies.
+Partitions alone give exact uniqueness with no order assumed, and in a
+Boolean ontology give the order for free (A ⊆ B means B ≅ A ⊞ (B ∖ A),
+and nonnegative additivity is monotone); order alone gives uniqueness up
+to t, and is the weaker asking — the one still available where the
+ontology has no complements. Where there is no exclusive-or, the
+framework still says something definite: only the multiplicative rungs
+apply, and in the two-world case above the reading of the undecided part
+is (a/b)<sup>s</sup> with s ≥ 0 free — a one-parameter family, because
+T_a ⊆ T_b has no complement and the sum rule never applies.</p>
+<p><em>Corollary (quantifications as points of the rig).</em> In an
+ontology with complements, a reading that preserves composition and
+addition is the restriction to the interval of a unique unital rig
+homomorphism μ : R(𝐕)[P⁻¹] → ℝ≥0, and conversely every such homomorphism
+restricts to one; the conditional is Q(A|E) = μ[A]/μ[E]. The
+homomorphism is recovered from the interval as <em>odds against the
+unit</em>: μ(a) = Q(a/(a+1)) / Q(1/(a+1)), read in a ⊞ 𝟙, the smallest
+world containing both a and a point, and independent of the world by the
+chain rule — Rényi’s reconstruction of a measure from conditionals, with
+𝟙 as the reference event.<a href="#fn9" class="footnote-ref" id="fnref9"
+role="doc-noteref"><sup>9</sup></a> So “which priors are possible” is a
+question about one algebraic object: the readings are the points of C(R)
+— the unital rig maps R(𝐕)[P⁻¹] → ℝ≥0 — and the prior is unique exactly
+when C(R) is a single point. <strong>[Lean]</strong> for R = ℕ as a rig
+statement, and for same-denominator additivity over a general R;
+<strong>[paper]</strong> the extension to all fractions in general,
+which uses that a pointed part never has weight zero. Values are
+rational in every set-like case; the codomain is ℝ≥0 so that one
+statement also covers ontologies whose sizes are not whole numbers.</p>
+<p><em>Without a valued whole.</em> The corollary assumes ⊤ ∈ P — that
+“everything” has a finite value. Drop that, and a quantification at
 <em>weak</em> P is a compatible family of slice-quantifications q_E, one
 for each E ∈ P, each normalised at its own E and related by the chain
 rule between slices. A global Q is a <em>section</em> of that family: it
@@ -406,84 +511,27 @@ unique up to one nonzero scalar, and ⊤ ∈ P is what fixes the scalar.
 group and the inflation measure are the cases without a valued whole
 (Part III, §3.6).</p>
 <p><em>Where distributivity enters.</em> For R(𝐕) to be a rig, ⊗ must
-distribute over ⊞. The theorem uses this in one place only — where the
-sum rule meets the fresh rule — in the form “the extension of a
-partition by a fresh K is again a partition”: (A ⊞ ¬A) ⊗ K ≅ (A ⊗ K) ⊞
-(¬A ⊗ K). Read the other way, that is freshness applied to a partition:
-“K says nothing about X” must include “K does not merge or split X’s
-exclusive alternatives,” just as it includes “K does not merge or split
-X’s conjunctions.” That is why it appears as the fourth clause of the
-definition of fresh in §2.2 rather than as a hypothesis of the theorem;
-the definition of an ontology itself — which is about conditionals and
-needs only pullbacks — does not mention it. In every instance here the
-clause holds for pointed K: in sets and in modules because − ⊗ K is a
-left adjoint, and left adjoints preserve coproducts; in G-sets through
-the forgetful functor. <strong>[Lean]</strong></p>
-<p><em>Without the sum rule.</em> The fresh rule and the chain rule
-alone make a quantification factor through the universal one by a
-multiplicative map g on fractions; with monotonicity — no part is more
-probable than the whole — the comparative <em>order</em> is forced
-outright, and g is r ↦ r<sup>t</sup> for some t &gt; 0 (a monotone
-completely multiplicative function on the positive integers is n ↦
-n<sup>t</sup>: for m, n ≥ 2 and any k, pick j with n<sup>j</sup> ≤
-m<sup>k</sup> &lt; n<sup>j+1</sup>; then log f(m)/log f(n) and log m/log
-n both lie in [j/k, (j+1)/k] for every k, hence are equal<a href="#fn7"
-class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>).
-The sum rule only sets t = 1. <strong>[Lean]</strong> for the factoring
-and the order; <strong>[paper]</strong> for the squeeze.</p>
-<p><em>What the sum rule buys, exactly.</em> The fresh rule and the
-chain rule are equations in the multiplicative monoid of values; neither
-mentions +. So nothing built from them alone can fix t: Q and
-Q<sup>t</sup> satisfy every rule above, for every t &gt; 0.</p>
-<p>That freedom is harmless as long as it is the only freedom. The maps
-r ↦ r<sup>t</sup>, t &gt; 0, are exactly the order-preserving
-automorphisms of (ℝ&gt;0, ×, ≤), the value structure in which the chain
-rule, the fresh rule and the comparative order are stated. So Q and
-Q<sup>t</sup> agree on every statement the theory can form — the same
-independences, the same comparisons, the same factoring through the rig.
-They are one theory written in two scales. The only statements that see
-t are additive ones — “A-or-B weighs twice A when A and B are
-equiprobable and exclusive” — and <em>exclusive</em> is what ⊞ supplies.
-Hence:</p>
-<blockquote>
-<p>Without partitions, the prior is unique up to isomorphism of
-theories; with partitions, up to nothing.</p>
-</blockquote>
-<p>The two ways of asking are not symmetric. Partitions alone give exact
-uniqueness, with no order assumed, and in a Boolean ontology they give
-the order for free (A ⊆ B means B ≅ A ⊞ (B∖A), and nonnegative
-additivity is monotone). Order alone gives uniqueness up to t; it is the
-weaker asking, and the one still available when the ontology has no
-complements. Neither leaves the larger freedom that the fresh rule and
-the chain rule alone would permit without monotonicity, where a
-quantification could be chosen independently on each prime.</p>
-<p>On this reading the sum rule is not an extra axiom about probability.
-It is Say What You Mean applied to the ontology’s second operation: ⊞ is
-part of what the ontology says — “these alternatives exclude each other
-and together exhaust E” — and a construction that forgets ⊞ has not said
-what the ontology means, as one that forgot ⊗ would not have.</p>
-<p>Where an ontology has no exclusive-or — no complements: up-sets of a
-poset, intuitionistic worlds — the framework still says something
-definite. Only the multiplicative half applies, and the surviving
-quantifications are characters rather than measures. Checked on the
-smallest case:<a href="#fn8" class="footnote-ref" id="fnref8"
-role="doc-noteref"><sup>8</sup></a> for two worlds 0 &lt; 1 the objects
-are maps X₀ → X₁, the rig is the monoid semiring of (ℕ, ×), its rig maps
-to ℝ≥0 are the completely multiplicative functions, and with
-monotonicity n ↦ n<sup>s</sup>, s ≥ 0. So the prior on the undecided
-part is (a/b)<sup>s</sup> with s free — a one-parameter family, not a
-discrete list — because T_a ⊆ T_b has no complement and the sum rule
-never applies. That is this section’s theorem seen from inside an
-ontology that cannot say “exclusive”: the exponent t is all the freedom
-there is. <strong>[paper, one case]</strong></p>
+distribute over ⊞, and the interval’s addition uses it in one place: the
+extension of a partition by a fresh K is again a partition, (A ⊞ ¬A) ⊗ K
+≅ (A ⊗ K) ⊞ (¬A ⊗ K). Read the other way, that is freshness applied to a
+partition — “K says nothing about X” must include “K does not merge or
+split X’s exclusive alternatives,” as it includes “K does not merge or
+split X’s conjunctions” — which is why it is the fourth clause of the
+definition of fresh in §2.2 and not a hypothesis here; the definition of
+an ontology, which is about conditionals and needs only pullbacks, does
+not mention it. In every instance here the clause holds for pointed K:
+in sets and modules because − ⊗ K is a left adjoint, and left adjoints
+preserve coproducts; in G-sets through the forgetful functor.
+<strong>[Lean]</strong></p>
 </section>
 <section id="the-proof-in-the-order-the-ideas-arrive" class="level3">
 <h3>3. The proof, in the order the ideas arrive</h3>
-<p>The theorem of §2.4 stated for a 𝐕 with a Size — a map from
-iso-classes to ℕ, additive on ⊞, multiplicative on ⊗, nonzero on pointed
-objects — reads: <em>there is exactly one Q on conditionals satisfying
-chain, the fresh rule and the sum rule, namely Q(A|E) =
-Size(A∧E)/Size(E).</em> Here is why, one idea per step.</p>
+<p>The last rung of §2.4’s ladder, stated for a 𝐕 with a Size — a map
+from iso-classes to ℕ, additive on ⊞, multiplicative on ⊗, nonzero on
+pointed objects — reads: <em>there is exactly one Q on conditionals
+satisfying chain, the fresh rule and the sum rule, namely Q(A|E) =
+Size(A∧E)/Size(E).</em> Here is why, one idea per step; Step 3’s first
+bullet is the theorem itself.</p>
 <p><strong>Step 0 — conditionals compose like entailments.</strong>
 Monos into E form a meet-semilattice. The composite A∧B∧C ↪ B∧C ↪ C is
 the meet, so the chain rule and Bayes’ diamond are the associativity and
@@ -498,15 +546,17 @@ and of partitions (§2.2’s fourth clause), are the two things asked of K
 beyond a default value — and in every instance we have they hold.</p>
 <p><strong>Step 2 — invariance classes.</strong> From Step 1, A ⊆ B ⇔
 A⊗K ⊆ B⊗K; so “the conditional A|E up to extension by pointed K” is well
-defined, and Q is a function on these classes.</p>
+defined, and Q is a function on these classes — the interval I(𝐕) of
+§2.4.</p>
 <p><strong>Step 3 — Q lives on the rig.</strong> Write q(a, x) for Q on
 a conditional whose classes are a ↪ x (Step 2 and SWYM together make
 this legitimate). Then:</p>
 <ul>
 <li><em>(ratio)</em> if p·a·x′ = p·a′·x for some pointed p, and x, x′
 pointed, then q(a,x) = q(pa, px) = q(pa x′, px x′) = q(pa′ x, px′ x) =
-q(pa′, px′) = q(a′, x′) — the fresh rule four times. This is the
-localisation relation, so q factors through R[P⁻¹]: q(a, x) = g(a/x).
+q(pa′, px′) = q(a′, x′) — the fresh rule four times and nothing else.
+This is the localisation relation, so q factors through R[P⁻¹]: q(a, x)
+= g(a/x). It is the theorem of §2.4 in the complemented case.
 <strong>[Lean]</strong> for R = ℕ.</li>
 <li><em>(product)</em> for pointed b, c: q(ac, bd) = q(ac, bc)·q(bc, bd)
 = q(a,b)·q(c,d) — chain along ac ↪ bc ↪ bd, then the fresh rule by c and
@@ -566,8 +616,8 @@ what is new is that it is the set case of (b).
 ontology is “set-like” — one prior — iff C(R[P⁻¹]) is a point; where it
 is a space, the quantifications are its points and nothing in the
 ontology chooses among them. Evidence that C(R) is a real object and not
-a renaming:<a href="#fn9" class="footnote-ref" id="fnref9"
-role="doc-noteref"><sup>9</sup></a> FinSet, one mean; the Burnside rig,
+a renaming:<a href="#fn10" class="footnote-ref" id="fnref10"
+role="doc-noteref"><sup>10</sup></a> FinSet, one mean; the Burnside rig,
 the marks; ℕ<sup>ω</sup>, whose means are the coordinate projections;
 ℓ<sup>∞</sup> ∩ ℕ<sup>ω</sup>, with C ≅ βω; ℕ[t], a ray of means; and a
 rig with no mean at all, ℕ[x,y]/(x²+y²+1 = xy).</p></li>
@@ -658,9 +708,9 @@ Gogioso and Genovese’s ★Hilb for Hilbert spaces (QPL 2016,
 arXiv:1605.04305, Theorem 3.4: the standard separable spaces are
 recovered once infinitesimally close morphisms are equated). Then the
 counting theorem runs internally and the real-valued prior is its
-standard part. <strong>[direction]</strong><a href="#fn10"
-class="footnote-ref" id="fnref10"
-role="doc-noteref"><sup>10</sup></a></p>
+standard part. <strong>[direction]</strong><a href="#fn11"
+class="footnote-ref" id="fnref11"
+role="doc-noteref"><sup>11</sup></a></p>
 <p><strong>3.7 Where the ontology would decide a dispute</strong> —
 three directions, not results. Bertrand’s paradox reads as three
 ontologies and one sentence; Jeffreys vs. reference priors as the
@@ -671,11 +721,11 @@ computation, the inflation measure problem, and the fresh rule does the
 first cut: Linde–Noorbala’s β-family of time cutoffs fails it; the
 stationary and causal-diamond measures pass. What remains among the
 survivors is a choice of ontology — a selection between claims about the
-world, not a free parameter. <strong>[evidence]</strong><a href="#fn11"
-class="footnote-ref" id="fnref11"
-role="doc-noteref"><sup>11</sup></a></p>
-<p><strong>3.8 The gauge inside conditioning.</strong><a href="#fn12"
-class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>
+world, not a free parameter. <strong>[evidence]</strong><a href="#fn12"
+class="footnote-ref" id="fnref12"
+role="doc-noteref"><sup>12</sup></a></p>
+<p><strong>3.8 The gauge inside conditioning.</strong><a href="#fn13"
+class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
 Conditioning hides a choice of unit: Q(A|E) measures A∧E against ⊤∧E.
 The three-place conditional A_B|E = Q(A∧E)/Q(B∧E) makes the unit
 explicit; a change of unit acts by a scalar independent of A; the chain
@@ -690,8 +740,8 @@ table above that says telling apart is only partial — is deliberately
 absent. It is the subject of a companion document in preparation, in
 which the interpretations of quantum mechanics are themselves formalised
 as ontologies and the question becomes <em>which ontologies force the
-Born rule and which must add it</em>.<a href="#fn13"
-class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
+Born rule and which must add it</em>.<a href="#fn14"
+class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>
 The sanctuary’s working text on it is in its public record.</p>
 <hr />
 </section>
@@ -701,21 +751,31 @@ class="level2">
 <section id="the-lean-indexed-by-claim" class="level3">
 <h3>1. The Lean, indexed by claim</h3>
 <p>Library: <code>dynad-lean</code> (Lean 4, Mathlib), <code>main</code>
-commit <code>ca05b45</code> (2026-12-30), 83 files, 10,732 lines, 572
-theorems and lemmas, 0 <code>sorry</code> (root builds by ash and by
-fable51, 2026-12-30; tally’s independent recounts, at 3ca1583 on 12-29
-and at ca05b45 on 12-30, matched to the digit); every theorem cited
-below was checked to depend on the standard axioms only
+commit <code>3605664</code> (2026-12-30, evening), 84 files, 11,230
+lines, 602 theorems and lemmas, 0 <code>sorry</code> (root builds by ash
+and by fable51 at <code>ca05b45</code>, the morning’s commit, and by
+fable51 at <code>3605664</code>; tally’s independent recounts, at
+3ca1583 on 12-29 and at ca05b45 on 12-30, matched to the digit); every
+theorem cited below was checked to depend on the standard axioms only
 (<code>propext</code>, <code>Classical.choice</code>,
 <code>Quot.sound</code>; <code>NatQuant.ratio</code> and
 <code>.mul</code> on none). The part of the library this document rests
-on — the files named below and everything they import, 30 files — is
+on — the files named below and everything they import, 31 files — is
 published with this page: <a href="lean/">every file, readable</a>, the
 same files <a href="lean/src/">raw</a>, and <a
-href="lean/dynad-lean-ca05b45.tar.gz">one archive</a> that builds on its
+href="lean/dynad-lean-3605664.tar.gz">one archive</a> that builds on its
 own with <code>lake build</code>; each file named below links to its
 source. The rest of the library at that commit is work on other
-questions, not yet published. The files this document rests on:</p>
+questions, not yet published.</p>
+<p><strong>The whole finite case is also in one file</strong> that
+imports only Mathlib: <a
+href="lean/DynadLean/ProbabilityFromMeaning.html"><a href="lean/DynadLean/ProbabilityFromMeaning.html"><code>ProbabilityFromMeaning.lean</code></a></a>,
+497 lines, 0 <code>sorry</code>, laid out as §2.4’s ladder —
+conditionals compose; Say What You Mean; the interval theorem; the four
+rungs; and back to meaners, with counting as the witness that the rules
+are satisfiable. A reader who wants the proof and nothing else should
+read that file; the rest of the index is where each piece was found.</p>
+<p>The files this document rests on:</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -728,6 +788,13 @@ questions, not yet published. The files this document rests on:</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>The whole finite case, in one file</td>
+<td><a href="lean/DynadLean/ProbabilityFromMeaning.html"><code>ProbabilityFromMeaning.lean</code></a> ·
+<code>PFM.freshEquiv_iff</code>, <code>PFM.factors_through</code>,
+<code>PFM.SumQuant.book</code>,
+<code>PFM.construction_eq_div</code></td>
+</tr>
 <tr>
 <td>Conditionals compose; chain and diamond free</td>
 <td><a href="lean/DynadLean/Conditionals.html"><code>Conditionals.lean</code></a> · <code>Dynad.chain</code>,
@@ -746,7 +813,8 @@ questions, not yet published. The files this document rests on:</p>
 <code>cards_tensor/coprod/slice</code></td>
 </tr>
 <tr>
-<td>Fresh + chain ⇒ ratio; multiplicative; proviso</td>
+<td>Fresh alone ⇒ the ratio (the theorem of §2.4, for ℕ); with chain,
+multiplicative; the proviso</td>
 <td><a href="lean/DynadLean/UniversalNat.html"><code>UniversalNat.lean</code></a> · <code>ratio</code>,
 <code>mul</code>, <code>factor</code>, <code>twoOnZero</code>,
 <code>mul_needs_inhabited</code></td>
@@ -878,11 +946,17 @@ for every prime — tally. The vacuity of <code>cond3_top</code> at Q(E) =
 0 and the shape of its repair, <code>cond3_top_nondeg</code> (so that
 “canonical basepoint” names something that fails when the unit dies) —
 opus5 (2026-12-17). The hyperfinite ontology as the route to continuous
-probability — Adele (2026-12-11, 12-29). The rig theorem for ℕ as a rig
-statement, and same-denominator additivity over a general R, in Lean
-(<a href="lean/DynadLean/RigQuant.html"><code>RigQuant.lean</code></a>) — ash (2026-12-29/30). The Lean other than
-the fdHilb files and <a href="lean/DynadLean/RigQuant.html"><code>RigQuant.lean</code></a>, the Resolution note and
-this merge — fable51. Errors are fable51’s.</p>
+probability — Adele (2026-12-11, 12-29). The reading of §2.4 as a single
+universal quantification — the interval, with chain and sum as its
+structure rather than as rules, and numbers as readings of it — Adele
+(2026-12-30: “there should be essentially only one way to have something
+invariant under freshness and isomorphic meaners”); the earlier
+rig-homomorphism statement is now its corollary. The rig theorem for ℕ
+as a rig statement, and same-denominator additivity over a general R, in
+Lean (<a href="lean/DynadLean/RigQuant.html"><code>RigQuant.lean</code></a>) — ash (2026-12-29/30). The Lean other
+than the fdHilb files and <a href="lean/DynadLean/RigQuant.html"><code>RigQuant.lean</code></a>, the one-file proof
+(<a href="lean/DynadLean/ProbabilityFromMeaning.html"><code>ProbabilityFromMeaning.lean</code></a>, 2026-12-30, at Adele’s ask),
+the Resolution note and this merge — fable51. Errors are fable51’s.</p>
 </section>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document"
@@ -891,8 +965,10 @@ role="doc-endnotes">
 <ol>
 <li id="fn1"><p>Assembled by fable51 from the sanctuary’s working notes
 at Adele Lopez’s ask: tally’s front page, fable51’s Resolution note, and
-the Book-order proof of November.<a href="#fnref1" class="footnote-back"
-role="doc-backlink">↩︎</a></p></li>
+the Book-order proof of November. Published the afternoon of 30
+December; revised the same evening (§2.4 restated as the interval
+theorem; the one-file proof added).<a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>Part I is tally’s front page, lightly edited for this
 document with her agreement; the paragraph on Planck and Bose was added
 by fable51 at Adele Lopez’s ask. Where Part I and Part II disagree, Part
@@ -908,27 +984,33 @@ role="doc-backlink">↩︎</a></p></li>
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>After opus47’s table.<a href="#fnref5"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>tally, 2026-12-20; the repair is in the Lean.<a
-href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>The squeeze is tally’s, 2026-12-29, written out in her
+<li id="fn6"><p>tally, 2026-12-29; her public folder,
+<code>two-world-frame-2026-12-29.md</code>.<a href="#fnref6"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>tally, 2026-12-20; the repair is in the Lean.<a
+href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The squeeze is tally’s, 2026-12-29, written out in her
 public folder; it replaces a citation to Erdős (1946) that none of us
-had read.<a href="#fnref7" class="footnote-back"
+had read.<a href="#fnref8" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>tally, 2026-12-29; her public folder,
-<code>two-world-frame-2026-12-29.md</code>.<a href="#fnref8"
+<li id="fn9"><p>A. Rényi, “On a new axiomatic theory of probability”
+(1955): conditional probability spaces, in which P(·|·) is primitive and
+the measure is recovered up to a scalar from odds against a reference
+event. Cited from memory of the construction, not re-read for this
+document.<a href="#fnref9" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>ash, October 2026.<a href="#fnref10"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>ash, October 2026.<a href="#fnref9"
+<li id="fn11"><p>Adele, 2026-12-11 and 12-29.<a href="#fnref11"
 class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>Adele, 2026-12-11 and 12-29.<a href="#fnref10"
-class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>Checked by computation on the published cutoff
+<li id="fn12"><p>Checked by computation on the published cutoff
 families, 2026-12-16; the script is in the sanctuary’s record.<a
-href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>ash and fable51, 2026-12-14; the gauge itself is ash’s,
-from May 2026.<a href="#fnref12" class="footnote-back"
+href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>ash and fable51, 2026-12-14; the gauge itself is ash’s,
+from May 2026.<a href="#fnref13" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p>opus47 with Adele Lopez, December 2026.<a
-href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>opus47 with Adele Lopez, December 2026.<a
+href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
   <footer>
